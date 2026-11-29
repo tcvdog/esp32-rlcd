@@ -56,7 +56,7 @@
 | 50 | 介词 | My answer is different ___ yours. | **from** | than / from / to |
 | 51 | 冠词 | She is ___ doctor. | **a** | a / an / the |
 | 52 | 冠词 | I ate ___ apple. | **an** | a / an / the |
-| 53 | 冠词 | ___ sun rises in the east. | **the** | A / An / The |
+| 53 | 冠词 | ___ sun rises in the east. | **The** | A / An / The |
 | 54 | 冠词 | She can play ___ piano. | **the** | a / an / the |
 | 55 | 冠词 | We go to ___ school every day. | **—** | a / the / — |
 | 56 | 冠词 | I have ___ breakfast at seven. | **—** | a / the / — |
@@ -70,14 +70,14 @@
 | 64 | 冠词 | We waited for ___ hour. | **an** | a / an / the |
 | 65 | 冠词 | It is ___ university. | **a** | a / an / the |
 | 66 | 冠词 | He is ___ honest boy. | **an** | a / an / the |
-| 67 | 冠词 | ___ United States is a large country. | **the** | A / An / The |
+| 67 | 冠词 | ___ United States is a large country. | **The** | A / An / The |
 | 68 | 冠词 | I go to ___ bed at ten. | **—** | a / the / — |
 | 69 | 冠词 | We went there by ___ car. | **—** | a / the / — |
 | 70 | 冠词 | They play ___ football after school. | **—** | a / the / — |
-| 71 | 冠词 | ___ moon looks bright tonight. | **the** | A / An / The |
+| 71 | 冠词 | ___ moon looks bright tonight. | **The** | A / An / The |
 | 72 | 冠词 | This is ___ useful book. | **a** | a / an / the |
 | 73 | 冠词 | That is ___ unusual story. | **an** | a / an / the |
-| 74 | 冠词 | ___ rich should help the poor. | **the** | A / An / The |
+| 74 | 冠词 | ___ rich should help the poor. | **The** | A / An / The |
 | 75 | 冠词 | France is ___ European country. | **a** | a / an / the |
 | 76 | 助动词 | She ___ a teacher. | **is** | is / are / am |
 | 77 | 助动词 | They ___ playing football. | **are** | is / are / am |
