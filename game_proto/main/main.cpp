@@ -5638,16 +5638,20 @@ static void drawGrammarCard() {
         char tok[80];
         if (len >= (int)sizeof(tok)) len = sizeof(tok) - 1;
         memcpy(tok, ws, len); tok[len] = 0;
+        bool hasBlank = (strncmp(tok, "___", 3) == 0);
+        const char *suffix = hasBlank ? tok + 3 : "";
+        int suffixW = hasBlank ? u8g2_GetStrWidth(g, suffix) : 0;
         int tw;
-        if (strcmp(tok, "___") == 0) {
+        if (hasBlank) {
             tw = u8g2_GetStrWidth(g, c.answer) + 12;
             if (tw < 36) tw = 36;
             if (tw > 190) tw = 190;
         } else {
             tw = u8g2_GetStrWidth(g, tok);
         }
-        if (x > 12 && x + tw > 390) { x = 12; y += 22; }
-        if (strcmp(tok, "___") == 0) {
+        int totalW = tw + suffixW;
+        if (x > 12 && x + totalW > 390) { x = 12; y += 22; }
+        if (hasBlank) {
             if (g_word_reveal) {
                 u8g2_SetFont(g, u8g2_font_9x15_tf);
                 int aw = u8g2_GetStrWidth(g, c.answer);
@@ -5655,10 +5659,11 @@ static void drawGrammarCard() {
             } else {
                 draw_english_blank(x, y, tw);
             }
+            if (suffixW) u8g2_DrawStr(g, x + tw + 1, y, suffix);
         } else {
             u8g2_DrawStr(g, x, y, tok);
         }
-        x += tw + 6;
+        x += totalW + 6;
     }
 
     if (!g_word_reveal) ui::label12(140, 244, "K3 显示答案");
