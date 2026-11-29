@@ -5693,7 +5693,7 @@ static void drawGrammarCard() {
     ui::mono(248, 54, ib);
     u8g2_DrawHLine(g, 8, 62, 384);
 
-    u8g2_SetFont(g, u8g2_font_helvB24_tf);
+    u8g2_SetFont(g, u8g2_font_lubI24_tf);
     draw_wrapped_english(c.context, 10, 94, 380, 27, 2);
     u8g2_SetFont(g, u8g2_font_helvB24_tf);
     int lineH = 32;
