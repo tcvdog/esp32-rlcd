@@ -3246,9 +3246,9 @@ static void show_level_summary(const char *text) {
     g_level_summary_until = (uint32_t)(esp_timer_get_time() / 1000) + 3000;
 }
 
-static void show_completion_badge(int total) {
+static void show_completion_badge(int itemScore) {
     g_badge_final = true;
-    g_badge_final_total = total;
+    g_badge_final_total = itemScore;
     g_score_badge_until = (uint32_t)(esp_timer_get_time() / 1000) + 2800;
 }
 
@@ -3272,7 +3272,7 @@ static void draw_score_badge() {
         }
         char t[32], n[32];
         snprintf(t, sizeof(t), "L6 完成");
-        snprintf(n, sizeof(n), "总得分 %d", g_badge_final_total);
+        snprintf(n, sizeof(n), "本篇得分 %+d", g_badge_final_total);
         ui::label16(cx - ui::textWidth16(t) / 2, 132, t);
         ui::label16(cx - ui::textWidth16(n) / 2, 170, n);
         return;
@@ -5310,7 +5310,8 @@ static void cloze_submit_level() {
         cloze_award_level(g_cloze_level);
         cloze_progress::update(g_cloze_group, g_cloze_idx, g_cloze_level, 0,
                                g_seen_pages, g_level_reveals, 1);
-        show_completion_badge(cloze_progress::total_score());
+        const ClozeProgressItem *pp = cloze_progress::get(g_cloze_group, g_cloze_idx);
+        show_completion_badge(pp ? pp->score : 0);
         cloze_event("level_complete", "JOY");
         g_word_reveal = false;
         return;
