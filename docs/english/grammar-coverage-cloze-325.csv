@@ -1,0 +1,326 @@
+id,stage,grade_unit,grammar_point,forms,sentence,answer,accepted_answers,explanation,status
+P01-1,小学,,be 动词 am/is/are,am/is/are 肯定、否定、疑问,,,,,待录入
+P01-2,小学,,be 动词 am/is/are,am/is/are 肯定、否定、疑问,,,,,待录入
+P01-3,小学,,be 动词 am/is/are,am/is/are 肯定、否定、疑问,,,,,待录入
+P01-4,小学,,be 动词 am/is/are,am/is/are 肯定、否定、疑问,,,,,待录入
+P01-5,小学,,be 动词 am/is/are,am/is/are 肯定、否定、疑问,,,,,待录入
+P02-1,小学,,指示代词,this/that/these/those,,,,,待录入
+P02-2,小学,,指示代词,this/that/these/those,,,,,待录入
+P02-3,小学,,指示代词,this/that/these/those,,,,,待录入
+P02-4,小学,,指示代词,this/that/these/those,,,,,待录入
+P02-5,小学,,指示代词,this/that/these/those,,,,,待录入
+P03-1,小学,,人称代词,主格/宾格,,,,,待录入
+P03-2,小学,,人称代词,主格/宾格,,,,,待录入
+P03-3,小学,,人称代词,主格/宾格,,,,,待录入
+P03-4,小学,,人称代词,主格/宾格,,,,,待录入
+P03-5,小学,,人称代词,主格/宾格,,,,,待录入
+P04-1,小学,,物主代词,my/your/his/her/our/their,,,,,待录入
+P04-2,小学,,物主代词,my/your/his/her/our/their,,,,,待录入
+P04-3,小学,,物主代词,my/your/his/her/our/their,,,,,待录入
+P04-4,小学,,物主代词,my/your/his/her/our/their,,,,,待录入
+P04-5,小学,,物主代词,my/your/his/her/our/their,,,,,待录入
+P05-1,小学,,冠词,a/an/the 基础,,,,,待录入
+P05-2,小学,,冠词,a/an/the 基础,,,,,待录入
+P05-3,小学,,冠词,a/an/the 基础,,,,,待录入
+P05-4,小学,,冠词,a/an/the 基础,,,,,待录入
+P05-5,小学,,冠词,a/an/the 基础,,,,,待录入
+P06-1,小学,,名词复数,规则/不规则复数,,,,,待录入
+P06-2,小学,,名词复数,规则/不规则复数,,,,,待录入
+P06-3,小学,,名词复数,规则/不规则复数,,,,,待录入
+P06-4,小学,,名词复数,规则/不规则复数,,,,,待录入
+P06-5,小学,,名词复数,规则/不规则复数,,,,,待录入
+P07-1,小学,,there be,is/are 与就近原则,,,,,待录入
+P07-2,小学,,there be,is/are 与就近原则,,,,,待录入
+P07-3,小学,,there be,is/are 与就近原则,,,,,待录入
+P07-4,小学,,there be,is/are 与就近原则,,,,,待录入
+P07-5,小学,,there be,is/are 与就近原则,,,,,待录入
+P08-1,小学,,have/has,拥有与第三人称单数,,,,,待录入
+P08-2,小学,,have/has,拥有与第三人称单数,,,,,待录入
+P08-3,小学,,have/has,拥有与第三人称单数,,,,,待录入
+P08-4,小学,,have/has,拥有与第三人称单数,,,,,待录入
+P08-5,小学,,have/has,拥有与第三人称单数,,,,,待录入
+P09-1,小学,,can,能力、允许、否定、疑问,,,,,待录入
+P09-2,小学,,can,能力、允许、否定、疑问,,,,,待录入
+P09-3,小学,,can,能力、允许、否定、疑问,,,,,待录入
+P09-4,小学,,can,能力、允许、否定、疑问,,,,,待录入
+P09-5,小学,,can,能力、允许、否定、疑问,,,,,待录入
+P10-1,小学,,一般现在时,第三人称单数、否定、疑问,,,,,待录入
+P10-2,小学,,一般现在时,第三人称单数、否定、疑问,,,,,待录入
+P10-3,小学,,一般现在时,第三人称单数、否定、疑问,,,,,待录入
+P10-4,小学,,一般现在时,第三人称单数、否定、疑问,,,,,待录入
+P10-5,小学,,一般现在时,第三人称单数、否定、疑问,,,,,待录入
+P11-1,小学,,现在进行时,be + doing,,,,,待录入
+P11-2,小学,,现在进行时,be + doing,,,,,待录入
+P11-3,小学,,现在进行时,be + doing,,,,,待录入
+P11-4,小学,,现在进行时,be + doing,,,,,待录入
+P11-5,小学,,现在进行时,be + doing,,,,,待录入
+P12-1,小学,,一般将来时,will / be going to,,,,,待录入
+P12-2,小学,,一般将来时,will / be going to,,,,,待录入
+P12-3,小学,,一般将来时,will / be going to,,,,,待录入
+P12-4,小学,,一般将来时,will / be going to,,,,,待录入
+P12-5,小学,,一般将来时,will / be going to,,,,,待录入
+P13-1,小学,,一般过去时,规则/不规则过去式,,,,,待录入
+P13-2,小学,,一般过去时,规则/不规则过去式,,,,,待录入
+P13-3,小学,,一般过去时,规则/不规则过去式,,,,,待录入
+P13-4,小学,,一般过去时,规则/不规则过去式,,,,,待录入
+P13-5,小学,,一般过去时,规则/不规则过去式,,,,,待录入
+P14-1,小学,,时间与地点介词,in/on/at/under/behind/next to,,,,,待录入
+P14-2,小学,,时间与地点介词,in/on/at/under/behind/next to,,,,,待录入
+P14-3,小学,,时间与地点介词,in/on/at/under/behind/next to,,,,,待录入
+P14-4,小学,,时间与地点介词,in/on/at/under/behind/next to,,,,,待录入
+P14-5,小学,,时间与地点介词,in/on/at/under/behind/next to,,,,,待录入
+P15-1,小学,,特殊疑问句,what/who/where/when/how,,,,,待录入
+P15-2,小学,,特殊疑问句,what/who/where/when/how,,,,,待录入
+P15-3,小学,,特殊疑问句,what/who/where/when/how,,,,,待录入
+P15-4,小学,,特殊疑问句,what/who/where/when/how,,,,,待录入
+P15-5,小学,,特殊疑问句,what/who/where/when/how,,,,,待录入
+P16-1,小学,,祈使句,肯定/否定祈使,,,,,待录入
+P16-2,小学,,祈使句,肯定/否定祈使,,,,,待录入
+P16-3,小学,,祈使句,肯定/否定祈使,,,,,待录入
+P16-4,小学,,祈使句,肯定/否定祈使,,,,,待录入
+P16-5,小学,,祈使句,肯定/否定祈使,,,,,待录入
+P17-1,小学,,频度副词,always/usually/often/sometimes/never,,,,,待录入
+P17-2,小学,,频度副词,always/usually/often/sometimes/never,,,,,待录入
+P17-3,小学,,频度副词,always/usually/often/sometimes/never,,,,,待录入
+P17-4,小学,,频度副词,always/usually/often/sometimes/never,,,,,待录入
+P17-5,小学,,频度副词,always/usually/often/sometimes/never,,,,,待录入
+P18-1,小学,,并列连词,and/but/or,,,,,待录入
+P18-2,小学,,并列连词,and/but/or,,,,,待录入
+P18-3,小学,,并列连词,and/but/or,,,,,待录入
+P18-4,小学,,并列连词,and/but/or,,,,,待录入
+P18-5,小学,,并列连词,and/but/or,,,,,待录入
+J01-1,初中,,一般现在时 vs 现在进行时,时间标志与动词形式,,,,,待录入
+J01-2,初中,,一般现在时 vs 现在进行时,时间标志与动词形式,,,,,待录入
+J01-3,初中,,一般现在时 vs 现在进行时,时间标志与动词形式,,,,,待录入
+J01-4,初中,,一般现在时 vs 现在进行时,时间标志与动词形式,,,,,待录入
+J01-5,初中,,一般现在时 vs 现在进行时,时间标志与动词形式,,,,,待录入
+J02-1,初中,,一般过去时 vs 过去进行时,when/while,,,,,待录入
+J02-2,初中,,一般过去时 vs 过去进行时,when/while,,,,,待录入
+J02-3,初中,,一般过去时 vs 过去进行时,when/while,,,,,待录入
+J02-4,初中,,一般过去时 vs 过去进行时,when/while,,,,,待录入
+J02-5,初中,,一般过去时 vs 过去进行时,when/while,,,,,待录入
+J03-1,初中,,将来时 will / be going to,计划与预测,,,,,待录入
+J03-2,初中,,将来时 will / be going to,计划与预测,,,,,待录入
+J03-3,初中,,将来时 will / be going to,计划与预测,,,,,待录入
+J03-4,初中,,将来时 will / be going to,计划与预测,,,,,待录入
+J03-5,初中,,将来时 will / be going to,计划与预测,,,,,待录入
+J04-1,初中,,现在完成时,have/has + 过去分词；for/since,,,,,待录入
+J04-2,初中,,现在完成时,have/has + 过去分词；for/since,,,,,待录入
+J04-3,初中,,现在完成时,have/has + 过去分词；for/since,,,,,待录入
+J04-4,初中,,现在完成时,have/has + 过去分词；for/since,,,,,待录入
+J04-5,初中,,现在完成时,have/has + 过去分词；for/since,,,,,待录入
+J05-1,初中,,过去完成时,had + 过去分词,,,,,待录入
+J05-2,初中,,过去完成时,had + 过去分词,,,,,待录入
+J05-3,初中,,过去完成时,had + 过去分词,,,,,待录入
+J05-4,初中,,过去完成时,had + 过去分词,,,,,待录入
+J05-5,初中,,过去完成时,had + 过去分词,,,,,待录入
+J06-1,初中,,被动语态：一般现在/过去,am/is/are/was/were + done,,,,,待录入
+J06-2,初中,,被动语态：一般现在/过去,am/is/are/was/were + done,,,,,待录入
+J06-3,初中,,被动语态：一般现在/过去,am/is/are/was/were + done,,,,,待录入
+J06-4,初中,,被动语态：一般现在/过去,am/is/are/was/were + done,,,,,待录入
+J06-5,初中,,被动语态：一般现在/过去,am/is/are/was/were + done,,,,,待录入
+J07-1,初中,,被动语态：将来/情态,will/can/must be done,,,,,待录入
+J07-2,初中,,被动语态：将来/情态,will/can/must be done,,,,,待录入
+J07-3,初中,,被动语态：将来/情态,will/can/must be done,,,,,待录入
+J07-4,初中,,被动语态：将来/情态,will/can/must be done,,,,,待录入
+J07-5,初中,,被动语态：将来/情态,will/can/must be done,,,,,待录入
+J08-1,初中,,情态动词,can/may/must/should/have to,,,,,待录入
+J08-2,初中,,情态动词,can/may/must/should/have to,,,,,待录入
+J08-3,初中,,情态动词,can/may/must/should/have to,,,,,待录入
+J08-4,初中,,情态动词,can/may/must/should/have to,,,,,待录入
+J08-5,初中,,情态动词,can/may/must/should/have to,,,,,待录入
+J09-1,初中,,动词不定式,to do 作宾语/目的/宾补,,,,,待录入
+J09-2,初中,,动词不定式,to do 作宾语/目的/宾补,,,,,待录入
+J09-3,初中,,动词不定式,to do 作宾语/目的/宾补,,,,,待录入
+J09-4,初中,,动词不定式,to do 作宾语/目的/宾补,,,,,待录入
+J09-5,初中,,动词不定式,to do 作宾语/目的/宾补,,,,,待录入
+J10-1,初中,,动名词,doing 作主语/宾语,,,,,待录入
+J10-2,初中,,动名词,doing 作主语/宾语,,,,,待录入
+J10-3,初中,,动名词,doing 作主语/宾语,,,,,待录入
+J10-4,初中,,动名词,doing 作主语/宾语,,,,,待录入
+J10-5,初中,,动名词,doing 作主语/宾语,,,,,待录入
+J11-1,初中,,比较级与最高级,-er/-est/more/most,,,,,待录入
+J11-2,初中,,比较级与最高级,-er/-est/more/most,,,,,待录入
+J11-3,初中,,比较级与最高级,-er/-est/more/most,,,,,待录入
+J11-4,初中,,比较级与最高级,-er/-est/more/most,,,,,待录入
+J11-5,初中,,比较级与最高级,-er/-est/more/most,,,,,待录入
+J12-1,初中,,as ... as,同级比较,,,,,待录入
+J12-2,初中,,as ... as,同级比较,,,,,待录入
+J12-3,初中,,as ... as,同级比较,,,,,待录入
+J12-4,初中,,as ... as,同级比较,,,,,待录入
+J12-5,初中,,as ... as,同级比较,,,,,待录入
+J13-1,初中,,too / enough,程度结构,,,,,待录入
+J13-2,初中,,too / enough,程度结构,,,,,待录入
+J13-3,初中,,too / enough,程度结构,,,,,待录入
+J13-4,初中,,too / enough,程度结构,,,,,待录入
+J13-5,初中,,too / enough,程度结构,,,,,待录入
+J14-1,初中,,定语从句,who/which/that/whose,,,,,待录入
+J14-2,初中,,定语从句,who/which/that/whose,,,,,待录入
+J14-3,初中,,定语从句,who/which/that/whose,,,,,待录入
+J14-4,初中,,定语从句,who/which/that/whose,,,,,待录入
+J14-5,初中,,定语从句,who/which/that/whose,,,,,待录入
+J15-1,初中,,宾语从句,that/if/whether/wh-；语序,,,,,待录入
+J15-2,初中,,宾语从句,that/if/whether/wh-；语序,,,,,待录入
+J15-3,初中,,宾语从句,that/if/whether/wh-；语序,,,,,待录入
+J15-4,初中,,宾语从句,that/if/whether/wh-；语序,,,,,待录入
+J15-5,初中,,宾语从句,that/if/whether/wh-；语序,,,,,待录入
+J16-1,初中,,时间状语从句,when/while/before/after/until/as soon as,,,,,待录入
+J16-2,初中,,时间状语从句,when/while/before/after/until/as soon as,,,,,待录入
+J16-3,初中,,时间状语从句,when/while/before/after/until/as soon as,,,,,待录入
+J16-4,初中,,时间状语从句,when/while/before/after/until/as soon as,,,,,待录入
+J16-5,初中,,时间状语从句,when/while/before/after/until/as soon as,,,,,待录入
+J17-1,初中,,条件状语从句,if/unless；主将从现,,,,,待录入
+J17-2,初中,,条件状语从句,if/unless；主将从现,,,,,待录入
+J17-3,初中,,条件状语从句,if/unless；主将从现,,,,,待录入
+J17-4,初中,,条件状语从句,if/unless；主将从现,,,,,待录入
+J17-5,初中,,条件状语从句,if/unless；主将从现,,,,,待录入
+J18-1,初中,,原因与结果状语从句,because/since/so,,,,,待录入
+J18-2,初中,,原因与结果状语从句,because/since/so,,,,,待录入
+J18-3,初中,,原因与结果状语从句,because/since/so,,,,,待录入
+J18-4,初中,,原因与结果状语从句,because/since/so,,,,,待录入
+J18-5,初中,,原因与结果状语从句,because/since/so,,,,,待录入
+J19-1,初中,,目的状语从句,so that/in order that,,,,,待录入
+J19-2,初中,,目的状语从句,so that/in order that,,,,,待录入
+J19-3,初中,,目的状语从句,so that/in order that,,,,,待录入
+J19-4,初中,,目的状语从句,so that/in order that,,,,,待录入
+J19-5,初中,,目的状语从句,so that/in order that,,,,,待录入
+J20-1,初中,,让步状语从句,although/though/even if,,,,,待录入
+J20-2,初中,,让步状语从句,although/though/even if,,,,,待录入
+J20-3,初中,,让步状语从句,although/though/even if,,,,,待录入
+J20-4,初中,,让步状语从句,although/though/even if,,,,,待录入
+J20-5,初中,,让步状语从句,although/though/even if,,,,,待录入
+J21-1,初中,,反意疑问句,陈述 + 简短问句,,,,,待录入
+J21-2,初中,,反意疑问句,陈述 + 简短问句,,,,,待录入
+J21-3,初中,,反意疑问句,陈述 + 简短问句,,,,,待录入
+J21-4,初中,,反意疑问句,陈述 + 简短问句,,,,,待录入
+J21-5,初中,,反意疑问句,陈述 + 简短问句,,,,,待录入
+J22-1,初中,,主谓一致,单复数、就近/意义一致,,,,,待录入
+J22-2,初中,,主谓一致,单复数、就近/意义一致,,,,,待录入
+J22-3,初中,,主谓一致,单复数、就近/意义一致,,,,,待录入
+J22-4,初中,,主谓一致,单复数、就近/意义一致,,,,,待录入
+J22-5,初中,,主谓一致,单复数、就近/意义一致,,,,,待录入
+J23-1,初中,,冠词进阶,零冠词、the+形容词、固定搭配,,,,,待录入
+J23-2,初中,,冠词进阶,零冠词、the+形容词、固定搭配,,,,,待录入
+J23-3,初中,,冠词进阶,零冠词、the+形容词、固定搭配,,,,,待录入
+J23-4,初中,,冠词进阶,零冠词、the+形容词、固定搭配,,,,,待录入
+J23-5,初中,,冠词进阶,零冠词、the+形容词、固定搭配,,,,,待录入
+J24-1,初中,,不定代词与反身代词,some/any/none/each/self,,,,,待录入
+J24-2,初中,,不定代词与反身代词,some/any/none/each/self,,,,,待录入
+J24-3,初中,,不定代词与反身代词,some/any/none/each/self,,,,,待录入
+J24-4,初中,,不定代词与反身代词,some/any/none/each/self,,,,,待录入
+J24-5,初中,,不定代词与反身代词,some/any/none/each/self,,,,,待录入
+J25-1,初中,,介词进阶,since/for/during/between/among/across/through,,,,,待录入
+J25-2,初中,,介词进阶,since/for/during/between/among/across/through,,,,,待录入
+J25-3,初中,,介词进阶,since/for/during/between/among/across/through,,,,,待录入
+J25-4,初中,,介词进阶,since/for/during/between/among/across/through,,,,,待录入
+J25-5,初中,,介词进阶,since/for/during/between/among/across/through,,,,,待录入
+J26-1,初中,,动词短语,look after/take off/turn on 等,,,,,待录入
+J26-2,初中,,动词短语,look after/take off/turn on 等,,,,,待录入
+J26-3,初中,,动词短语,look after/take off/turn on 等,,,,,待录入
+J26-4,初中,,动词短语,look after/take off/turn on 等,,,,,待录入
+J26-5,初中,,动词短语,look after/take off/turn on 等,,,,,待录入
+J27-1,初中,,感叹句,what/how,,,,,待录入
+J27-2,初中,,感叹句,what/how,,,,,待录入
+J27-3,初中,,感叹句,what/how,,,,,待录入
+J27-4,初中,,感叹句,what/how,,,,,待录入
+J27-5,初中,,感叹句,what/how,,,,,待录入
+J28-1,初中,,so / neither 倒装,So do I / Neither did he,,,,,待录入
+J28-2,初中,,so / neither 倒装,So do I / Neither did he,,,,,待录入
+J28-3,初中,,so / neither 倒装,So do I / Neither did he,,,,,待录入
+J28-4,初中,,so / neither 倒装,So do I / Neither did he,,,,,待录入
+J28-5,初中,,so / neither 倒装,So do I / Neither did he,,,,,待录入
+J29-1,初中,,used to,过去常常,,,,,待录入
+J29-2,初中,,used to,过去常常,,,,,待录入
+J29-3,初中,,used to,过去常常,,,,,待录入
+J29-4,初中,,used to,过去常常,,,,,待录入
+J29-5,初中,,used to,过去常常,,,,,待录入
+H01-1,高中,,定语从句进阶,介词+which/whom；非限制性；where/when/why,,,,,待录入
+H01-2,高中,,定语从句进阶,介词+which/whom；非限制性；where/when/why,,,,,待录入
+H01-3,高中,,定语从句进阶,介词+which/whom；非限制性；where/when/why,,,,,待录入
+H01-4,高中,,定语从句进阶,介词+which/whom；非限制性；where/when/why,,,,,待录入
+H01-5,高中,,定语从句进阶,介词+which/whom；非限制性；where/when/why,,,,,待录入
+H02-1,高中,,名词性从句,主语/宾语/表语/同位语从句；that/if/whether/wh,,,,,待录入
+H02-2,高中,,名词性从句,主语/宾语/表语/同位语从句；that/if/whether/wh,,,,,待录入
+H02-3,高中,,名词性从句,主语/宾语/表语/同位语从句；that/if/whether/wh,,,,,待录入
+H02-4,高中,,名词性从句,主语/宾语/表语/同位语从句；that/if/whether/wh,,,,,待录入
+H02-5,高中,,名词性从句,主语/宾语/表语/同位语从句；that/if/whether/wh,,,,,待录入
+H03-1,高中,,状语从句进阶,让步、目的、结果、比较,,,,,待录入
+H03-2,高中,,状语从句进阶,让步、目的、结果、比较,,,,,待录入
+H03-3,高中,,状语从句进阶,让步、目的、结果、比较,,,,,待录入
+H03-4,高中,,状语从句进阶,让步、目的、结果、比较,,,,,待录入
+H03-5,高中,,状语从句进阶,让步、目的、结果、比较,,,,,待录入
+H04-1,高中,,非谓语：不定式,to do 作主语/宾语/定语/状语/宾补,,,,,待录入
+H04-2,高中,,非谓语：不定式,to do 作主语/宾语/定语/状语/宾补,,,,,待录入
+H04-3,高中,,非谓语：不定式,to do 作主语/宾语/定语/状语/宾补,,,,,待录入
+H04-4,高中,,非谓语：不定式,to do 作主语/宾语/定语/状语/宾补,,,,,待录入
+H04-5,高中,,非谓语：不定式,to do 作主语/宾语/定语/状语/宾补,,,,,待录入
+H05-1,高中,,非谓语：动名词,doing 作主语/宾语；完成式/被动式,,,,,待录入
+H05-2,高中,,非谓语：动名词,doing 作主语/宾语；完成式/被动式,,,,,待录入
+H05-3,高中,,非谓语：动名词,doing 作主语/宾语；完成式/被动式,,,,,待录入
+H05-4,高中,,非谓语：动名词,doing 作主语/宾语；完成式/被动式,,,,,待录入
+H05-5,高中,,非谓语：动名词,doing 作主语/宾语；完成式/被动式,,,,,待录入
+H06-1,高中,,非谓语：分词,现在/过去分词作定语、状语、宾补,,,,,待录入
+H06-2,高中,,非谓语：分词,现在/过去分词作定语、状语、宾补,,,,,待录入
+H06-3,高中,,非谓语：分词,现在/过去分词作定语、状语、宾补,,,,,待录入
+H06-4,高中,,非谓语：分词,现在/过去分词作定语、状语、宾补,,,,,待录入
+H06-5,高中,,非谓语：分词,现在/过去分词作定语、状语、宾补,,,,,待录入
+H07-1,高中,,虚拟语气,if 虚拟；wish/would rather；suggest/insist,,,,,待录入
+H07-2,高中,,虚拟语气,if 虚拟；wish/would rather；suggest/insist,,,,,待录入
+H07-3,高中,,虚拟语气,if 虚拟；wish/would rather；suggest/insist,,,,,待录入
+H07-4,高中,,虚拟语气,if 虚拟；wish/would rather；suggest/insist,,,,,待录入
+H07-5,高中,,虚拟语气,if 虚拟；wish/would rather；suggest/insist,,,,,待录入
+H08-1,高中,,倒装,only/never/hardly/not until/so-neither,,,,,待录入
+H08-2,高中,,倒装,only/never/hardly/not until/so-neither,,,,,待录入
+H08-3,高中,,倒装,only/never/hardly/not until/so-neither,,,,,待录入
+H08-4,高中,,倒装,only/never/hardly/not until/so-neither,,,,,待录入
+H08-5,高中,,倒装,only/never/hardly/not until/so-neither,,,,,待录入
+H09-1,高中,,强调句,It is/was ... that/who,,,,,待录入
+H09-2,高中,,强调句,It is/was ... that/who,,,,,待录入
+H09-3,高中,,强调句,It is/was ... that/who,,,,,待录入
+H09-4,高中,,强调句,It is/was ... that/who,,,,,待录入
+H09-5,高中,,强调句,It is/was ... that/who,,,,,待录入
+H10-1,高中,,情态动词+have done,must/might/should/could have done,,,,,待录入
+H10-2,高中,,情态动词+have done,must/might/should/could have done,,,,,待录入
+H10-3,高中,,情态动词+have done,must/might/should/could have done,,,,,待录入
+H10-4,高中,,情态动词+have done,must/might/should/could have done,,,,,待录入
+H10-5,高中,,情态动词+have done,must/might/should/could have done,,,,,待录入
+H11-1,高中,,被动语态进阶,完成/进行/情态被动；get done,,,,,待录入
+H11-2,高中,,被动语态进阶,完成/进行/情态被动；get done,,,,,待录入
+H11-3,高中,,被动语态进阶,完成/进行/情态被动；get done,,,,,待录入
+H11-4,高中,,被动语态进阶,完成/进行/情态被动；get done,,,,,待录入
+H11-5,高中,,被动语态进阶,完成/进行/情态被动；get done,,,,,待录入
+H12-1,高中,,时态进阶,将来进行/将来完成/过去完成进行,,,,,待录入
+H12-2,高中,,时态进阶,将来进行/将来完成/过去完成进行,,,,,待录入
+H12-3,高中,,时态进阶,将来进行/将来完成/过去完成进行,,,,,待录入
+H12-4,高中,,时态进阶,将来进行/将来完成/过去完成进行,,,,,待录入
+H12-5,高中,,时态进阶,将来进行/将来完成/过去完成进行,,,,,待录入
+H13-1,高中,,主谓一致进阶,集体名词、neither/each、one of,,,,,待录入
+H13-2,高中,,主谓一致进阶,集体名词、neither/each、one of,,,,,待录入
+H13-3,高中,,主谓一致进阶,集体名词、neither/each、one of,,,,,待录入
+H13-4,高中,,主谓一致进阶,集体名词、neither/each、one of,,,,,待录入
+H13-5,高中,,主谓一致进阶,集体名词、neither/each、one of,,,,,待录入
+H14-1,高中,,代词进阶,it/one/ones/that/those/none,,,,,待录入
+H14-2,高中,,代词进阶,it/one/ones/that/those/none,,,,,待录入
+H14-3,高中,,代词进阶,it/one/ones/that/those/none,,,,,待录入
+H14-4,高中,,代词进阶,it/one/ones/that/those/none,,,,,待录入
+H14-5,高中,,代词进阶,it/one/ones/that/those/none,,,,,待录入
+H15-1,高中,,冠词进阶,抽象名词、类指、固定搭配,,,,,待录入
+H15-2,高中,,冠词进阶,抽象名词、类指、固定搭配,,,,,待录入
+H15-3,高中,,冠词进阶,抽象名词、类指、固定搭配,,,,,待录入
+H15-4,高中,,冠词进阶,抽象名词、类指、固定搭配,,,,,待录入
+H15-5,高中,,冠词进阶,抽象名词、类指、固定搭配,,,,,待录入
+H16-1,高中,,介词进阶,复杂介词、短语介词、介词+which,,,,,待录入
+H16-2,高中,,介词进阶,复杂介词、短语介词、介词+which,,,,,待录入
+H16-3,高中,,介词进阶,复杂介词、短语介词、介词+which,,,,,待录入
+H16-4,高中,,介词进阶,复杂介词、短语介词、介词+which,,,,,待录入
+H16-5,高中,,介词进阶,复杂介词、短语介词、介词+which,,,,,待录入
+H17-1,高中,,形容词副词进阶,比较结构、排序、程度,,,,,待录入
+H17-2,高中,,形容词副词进阶,比较结构、排序、程度,,,,,待录入
+H17-3,高中,,形容词副词进阶,比较结构、排序、程度,,,,,待录入
+H17-4,高中,,形容词副词进阶,比较结构、排序、程度,,,,,待录入
+H17-5,高中,,形容词副词进阶,比较结构、排序、程度,,,,,待录入
+H19-1,高中,,省略与替代,省略、替代、避免重复,,,,,待录入
+H19-2,高中,,省略与替代,省略、替代、避免重复,,,,,待录入
+H19-3,高中,,省略与替代,省略、替代、避免重复,,,,,待录入
+H19-4,高中,,省略与替代,省略、替代、避免重复,,,,,待录入
+H19-5,高中,,省略与替代,省略、替代、避免重复,,,,,待录入
