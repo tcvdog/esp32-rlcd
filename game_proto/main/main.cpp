@@ -3226,7 +3226,7 @@ static void uiDrawFrame() {
                 uiBottomKey(150, "K3", "CARD");
                 uiBottomKey(300, "K4", "CLOSE");
             } else {
-                uiBottomKey(4, "JOY", "LEFT/RIGHT");
+                uiBottomKey(4, "JOY", "LR");
                 uiBottomKey(104, "K1", "EXPLAIN");
                 uiBottomKey(216, "K3", "ANSWER");
                 uiBottomKey(316, "K4", "BACK");
@@ -5700,6 +5700,24 @@ static const char *grammar_rule(const char *cat) {
     return "be 随主语和时态变化；do/does/did 构成一般现在/过去时的疑问和否定；have/has/had 构成完成时；情态动词后接动词原形。";
 }
 
+static int english_text_lines(const char *s, int maxw) {
+    int lines = 1, x = 0;
+    while (*s) {
+        while (*s == ' ') ++s;
+        if (!*s) break;
+        const char *ws = s;
+        while (*s && *s != ' ') ++s;
+        char w[96]; int len = (int)(s - ws);
+        if (len >= (int)sizeof(w)) len = sizeof(w) - 1;
+        memcpy(w, ws, len); w[len] = 0;
+        int ww = u8g2_GetStrWidth(g, w);
+        int sw = u8g2_GetStrWidth(g, " ");
+        if (x > 0 && x + ww > maxw) { ++lines; x = 0; }
+        x += ww + (x ? sw : 0);
+    }
+    return lines;
+}
+
 static void drawGrammarExplain() {
     if (g_word_idx < 0) g_word_idx = 0;
     if (g_word_idx >= GRAMMAR_COUNT) g_word_idx = GRAMMAR_COUNT - 1;
@@ -5740,11 +5758,23 @@ static void drawGrammarCard() {
     ui::mono(248, 54, ib);
     u8g2_DrawHLine(g, 8, 62, 384);
 
-    u8g2_SetFont(g, u8g2_font_lubI24_tf);
-    draw_wrapped_english(c.context, 10, 94, 380, 27, 2);
+    static const uint8_t *ctxFonts[] = {
+        u8g2_font_lubI24_tf, u8g2_font_lubI18_tf,
+        u8g2_font_lubI14_tf, u8g2_font_lubI12_tf
+    };
+    static const int ctxHs[] = { 27, 22, 18, 15 };
+    static const int ctxMax[] = { 2, 3, 4, 5 };
+    int ctxH = ctxHs[0], ctxLinesMax = ctxMax[0], ctxLines = 0;
+    for (int i = 0; i < 4; ++i) {
+        u8g2_SetFont(g, ctxFonts[i]);
+        ctxLines = english_text_lines(c.context, 380);
+        ctxH = ctxHs[i]; ctxLinesMax = ctxMax[i];
+        if (ctxLines <= ctxMax[i]) break;
+    }
+    draw_wrapped_english(c.context, 10, 88, 380, ctxH, ctxLinesMax);
     u8g2_SetFont(g, u8g2_font_helvB24_tf);
     int lineH = 32;
-    int y = 152;
+    int y = 88 + ctxLines * ctxH + 8;
     int x = 12;
     const char *p = c.sentence;
     while (*p) {
