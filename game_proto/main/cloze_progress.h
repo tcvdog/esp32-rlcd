@@ -9,6 +9,7 @@ struct ClozeProgressItem {
     uint8_t reveals;
     uint16_t seen;
     int16_t score;
+    int16_t deducted;
 };
 
 namespace cloze_progress {
@@ -24,5 +25,6 @@ int opens(int group, int idx);
 int completed(int group);
 bool is_completed(int group, int idx);
 void add_score(int group, int idx, int delta);
+void add_deduction(int group, int idx, int points);
 int total_score();
 }

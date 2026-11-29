@@ -125,6 +125,14 @@ void add_score(int group, int idx, int delta) {
     save();
 }
 
+void add_deduction(int group, int idx, int points) {
+    ensure();
+    if (group < 0 || group >= 8 || idx < 0 || idx >= 64 || points <= 0) return;
+    p[group][idx].score = (int16_t)(p[group][idx].score - points);
+    p[group][idx].deducted = (int16_t)(p[group][idx].deducted + points);
+    save();
+}
+
 int total_score() {
     ensure();
     int n = 0;

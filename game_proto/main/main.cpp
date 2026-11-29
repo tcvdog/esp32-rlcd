@@ -556,6 +556,8 @@ static char g_level_summary_text[128];
 static uint32_t g_level_summary_until = 0;
 static bool g_badge_final = false;
 static int g_badge_final_total = 0;
+static int g_badge_final_expected = 0;
+static int g_badge_final_deducted = 0;
 static int g_badge_level = 1, g_badge_base = 0, g_badge_penalty = 0, g_badge_net = 0, g_badge_hints = 0;
 static int g_badge_seconds = 0, g_badge_time_penalty = 0;
 static char g_snap_orig[4096];
@@ -3246,10 +3248,12 @@ static void show_level_summary(const char *text) {
     g_level_summary_until = (uint32_t)(esp_timer_get_time() / 1000) + 3000;
 }
 
-static void show_completion_badge(int itemScore) {
+static void show_completion_badge(int expected, int deducted, int itemScore) {
     g_badge_final = true;
+    g_badge_final_expected = expected;
+    g_badge_final_deducted = deducted;
     g_badge_final_total = itemScore;
-    g_score_badge_until = (uint32_t)(esp_timer_get_time() / 1000) + 2800;
+    g_score_badge_until = (uint32_t)(esp_timer_get_time() / 1000) + 3200;
 }
 
 static void draw_score_badge() {
@@ -3270,11 +3274,15 @@ static void draw_score_badge() {
             if (deg) u8g2_DrawLine(ui::g(), px, py, x, y);
             px = x; py = y;
         }
-        char t[32], n[32];
+        char t[32], e[32], d[32], n[32];
         snprintf(t, sizeof(t), "L6 完成");
-        snprintf(n, sizeof(n), "本篇得分 %+d", g_badge_final_total);
-        ui::label16(cx - ui::textWidth16(t) / 2, 132, t);
-        ui::label16(cx - ui::textWidth16(n) / 2, 170, n);
+        snprintf(e, sizeof(e), "应得 %d", g_badge_final_expected);
+        snprintf(d, sizeof(d), "减分 -%d", g_badge_final_deducted);
+        snprintf(n, sizeof(n), "实际得分 %+d", g_badge_final_total);
+        ui::label16(cx - ui::textWidth16(t) / 2, 112, t);
+        ui::label12(cx - ui::textWidth12(e) / 2, 142, e);
+        ui::label12(cx - ui::textWidth12(d) / 2, 164, d);
+        ui::label16(cx - ui::textWidth16(n) / 2, 200, n);
         return;
     }
     ui::setInk(ui::Ink::White);
@@ -5275,7 +5283,7 @@ static void cloze_award_level(int level) {
     cloze_progress::add_score(g_cloze_group, g_cloze_idx, delta);
     int total = cloze_progress::total_score();
     if (timePenalty > 0) {
-        cloze_progress::add_score(g_cloze_group, g_cloze_idx, -timePenalty);
+        cloze_progress::add_deduction(g_cloze_group, g_cloze_idx, timePenalty);
         total = cloze_progress::total_score();
         char td[64];
         snprintf(td, sizeof(td), "用时%d:%02d，自由时限%d:%02d", elapsed / 60, elapsed % 60,
@@ -5311,7 +5319,9 @@ static void cloze_submit_level() {
         cloze_progress::update(g_cloze_group, g_cloze_idx, g_cloze_level, 0,
                                g_seen_pages, g_level_reveals, 1);
         const ClozeProgressItem *pp = cloze_progress::get(g_cloze_group, g_cloze_idx);
-        show_completion_badge(pp ? pp->score : 0);
+        int actual = pp ? pp->score : 0;
+        int deducted = pp ? pp->deducted : 0;
+        show_completion_badge(actual + deducted, deducted, actual);
         cloze_event("level_complete", "JOY");
         g_word_reveal = false;
         return;
@@ -5672,7 +5682,7 @@ static void handleWordInput() {
                     } else {
                         --g_hint_tokens;
                         ++g_level_reveals;
-                        cloze_progress::add_score(g_cloze_group, g_cloze_idx, -3);
+                        cloze_progress::add_deduction(g_cloze_group, g_cloze_idx, 3);
                         int hintTotal = cloze_progress::total_score();
                         ui::setScore(cloze_progress::total_score());
                         char hd[64];
