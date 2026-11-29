@@ -5599,10 +5599,10 @@ static void handleClozeStats() {
 }
 
 static void draw_english_blank(int x, int yBase, int w) {
-    int h = 18, cy = yBase - 8;
-    int rx = w / 2, ry = 9;
+    int h = 22, cy = yBase - 10;
+    int rx = w / 2, ry = 10;
     u8g2_SetDrawColor(ui::g(), 0);
-    u8g2_DrawRBox(ui::g(), x - 2, yBase - 18, w + 4, h + 4, 6);
+    u8g2_DrawRBox(ui::g(), x - 2, yBase - 22, w + 4, h + 4, 6);
     u8g2_SetDrawColor(ui::g(), 1);
     int px = 0, py = 0;
     for (int deg = 0; deg <= 360; deg += 6) {
@@ -5612,6 +5612,35 @@ static void draw_english_blank(int x, int yBase, int w) {
         if (deg) u8g2_DrawLine(ui::g(), px, py, ex, ey);
         px = ex; py = ey;
     }
+}
+
+static int grammar_blank_width(const char *answer) {
+    int w = u8g2_GetStrWidth(g, answer) + 12;
+    if (w < 40) w = 40;
+    if (w > 190) w = 190;
+    return w;
+}
+
+static int grammar_line_count(const char *sentence, const char *answer) {
+    const char *p = sentence;
+    int x = 0, lines = 1;
+    while (*p) {
+        while (*p == ' ') ++p;
+        if (!*p) break;
+        const char *ws = p;
+        while (*p && *p != ' ') ++p;
+        int len = (int)(p - ws);
+        char tok[80];
+        if (len >= (int)sizeof(tok)) len = sizeof(tok) - 1;
+        memcpy(tok, ws, len); tok[len] = 0;
+        bool hasBlank = strncmp(tok, "___", 3) == 0;
+        int tw = hasBlank ? grammar_blank_width(answer) : u8g2_GetStrWidth(g, tok);
+        int suffixW = hasBlank ? u8g2_GetStrWidth(g, tok + 3) : 0;
+        int total = tw + suffixW;
+        if (x > 0 && x + total > 378) { ++lines; x = 0; }
+        x += total + 6;
+    }
+    return lines;
 }
 
 static void drawGrammarCard() {
@@ -5626,9 +5655,13 @@ static void drawGrammarCard() {
     ui::mono(248, 54, ib);
     u8g2_DrawHLine(g, 8, 62, 384);
 
-    u8g2_SetFont(g, u8g2_font_9x15_tf);
+    u8g2_SetFont(g, u8g2_font_10x20_tf);
+    int lineH = 28;
+    int lines = grammar_line_count(c.sentence, c.answer);
+    int y = 94 + ((5 - lines) * lineH) / 2;
+    if (y < 94) y = 94;
+    int x = 12;
     const char *p = c.sentence;
-    int x = 12, y = 98;
     while (*p) {
         while (*p == ' ') ++p;
         if (!*p) break;
@@ -5641,19 +5674,11 @@ static void drawGrammarCard() {
         bool hasBlank = (strncmp(tok, "___", 3) == 0);
         const char *suffix = hasBlank ? tok + 3 : "";
         int suffixW = hasBlank ? u8g2_GetStrWidth(g, suffix) : 0;
-        int tw;
-        if (hasBlank) {
-            tw = u8g2_GetStrWidth(g, c.answer) + 12;
-            if (tw < 36) tw = 36;
-            if (tw > 190) tw = 190;
-        } else {
-            tw = u8g2_GetStrWidth(g, tok);
-        }
+        int tw = hasBlank ? grammar_blank_width(c.answer) : u8g2_GetStrWidth(g, tok);
         int totalW = tw + suffixW;
-        if (x > 12 && x + totalW > 390) { x = 12; y += 22; }
+        if (x > 12 && x + totalW > 390) { x = 12; y += lineH; }
         if (hasBlank) {
             if (g_word_reveal) {
-                u8g2_SetFont(g, u8g2_font_9x15_tf);
                 int aw = u8g2_GetStrWidth(g, c.answer);
                 u8g2_DrawStr(g, x + (tw - aw) / 2, y, c.answer);
             } else {
@@ -5666,7 +5691,7 @@ static void drawGrammarCard() {
         x += totalW + 6;
     }
 
-    if (!g_word_reveal) ui::label12(140, 244, "K3 显示答案");
+    if (!g_word_reveal) ui::label12(140, 248, "K3 显示答案");
     char fb[32];
     snprintf(fb, sizeof(fb), "GRAMMAR %d/%d", g_word_idx + 1, GRAMMAR_COUNT);
     ui::mono(8, 266, fb);
