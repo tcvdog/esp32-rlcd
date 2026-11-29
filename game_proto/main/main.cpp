@@ -5701,7 +5701,7 @@ static void drawClozeStats() {
 }
 
 static void handleClozeStats() {
-    if (in.k4 && !prevIn.k4) g_mode = MODE_CLOZE_MENU;
+    if (in.k4 && !prevIn.k4) g_mode = MODE_MENU;
     prevIn = in;
 }
 
