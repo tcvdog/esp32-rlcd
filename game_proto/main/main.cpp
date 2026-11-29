@@ -552,6 +552,10 @@ static bool g_cloze_large = false;
 static char g_toast_text[64];
 static uint32_t g_toast_until = 0;
 static uint32_t g_score_badge_until = 0;
+static char g_level_summary_text[128];
+static uint32_t g_level_summary_until = 0;
+static bool g_badge_final = false;
+static int g_badge_final_total = 0;
 static int g_badge_level = 1, g_badge_base = 0, g_badge_penalty = 0, g_badge_net = 0, g_badge_hints = 0;
 static int g_badge_seconds = 0, g_badge_time_penalty = 0;
 static char g_snap_orig[4096];
@@ -3233,7 +3237,19 @@ static void draw_toast() {
 static void show_score_badge(int level, int base, int penalty, int net, int hints, int seconds, int timePenalty) {
     g_badge_level = level; g_badge_base = base; g_badge_penalty = penalty; g_badge_net = net;
     g_badge_hints = hints; g_badge_seconds = seconds; g_badge_time_penalty = timePenalty;
+    g_badge_final = false;
     g_score_badge_until = (uint32_t)(esp_timer_get_time() / 1000) + 2500;
+}
+
+static void show_level_summary(const char *text) {
+    snprintf(g_level_summary_text, sizeof(g_level_summary_text), "%s", text ? text : "");
+    g_level_summary_until = (uint32_t)(esp_timer_get_time() / 1000) + 3000;
+}
+
+static void show_completion_badge(int total) {
+    g_badge_final = true;
+    g_badge_final_total = total;
+    g_score_badge_until = (uint32_t)(esp_timer_get_time() / 1000) + 2800;
 }
 
 static void draw_score_badge() {
@@ -3241,6 +3257,26 @@ static void draw_score_badge() {
     uint32_t now = (uint32_t)(esp_timer_get_time() / 1000);
     if (now >= g_score_badge_until) return;
     const int cx = 200, cy = 150, r = 78;
+    if (g_badge_final) {
+        ui::setInk(ui::Ink::White);
+        u8g2_DrawDisc(ui::g(), cx, cy, r + 7, U8G2_DRAW_ALL);
+        ui::setInk(ui::Ink::Black);
+        int px = 0, py = 0;
+        for (int deg = 0; deg <= 360; deg += 3) {
+            float rad = deg * 3.14159265f / 180.0f;
+            int rr = r + (int)(5.0f * sinf(rad * 6.0f));
+            int x = cx + (int)(cosf(rad) * rr);
+            int y = cy + (int)(sinf(rad) * rr);
+            if (deg) u8g2_DrawLine(ui::g(), px, py, x, y);
+            px = x; py = y;
+        }
+        char t[32], n[32];
+        snprintf(t, sizeof(t), "L6 完成");
+        snprintf(n, sizeof(n), "总得分 %d", g_badge_final_total);
+        ui::label16(cx - ui::textWidth16(t) / 2, 132, t);
+        ui::label16(cx - ui::textWidth16(n) / 2, 170, n);
+        return;
+    }
     ui::setInk(ui::Ink::White);
     u8g2_DrawDisc(ui::g(), cx, cy, r + 7, U8G2_DRAW_ALL);
     ui::setInk(ui::Ink::Black);
@@ -5111,7 +5147,11 @@ static void drawClozeTextCard(const ClozeText &t) {
         snprintf(hint, sizeof(hint), "%s左右翻页/末页提交 · %s · 已提示%d次 · 用时%d:%02d",
                  t.alt ? "非课本获取 · " : "",
                  g_word_reveal ? "原文K3返回" : "K3显示原文", g_level_reveals, secs / 60, secs % 60);
-    ui::label12(14, 264, hint);
+    uint32_t sNow = (uint32_t)(esp_timer_get_time() / 1000);
+    if (g_level_summary_until && sNow < g_level_summary_until)
+        ui::label12(14, 264, g_level_summary_text);
+    else
+        ui::label12(14, 264, hint);
 }
 
 static void drawChushi() {
@@ -5245,7 +5285,10 @@ static void cloze_award_level(int level) {
     }
     int net = delta - penalty - timePenalty;
     ui::setScore(cloze_progress::total_score());
-    show_score_badge(level, delta, penalty, net, g_level_reveals, elapsed, timePenalty);
+    char summary[96];
+    snprintf(summary, sizeof(summary), "提示%d次 -%d分 · 用时%d:%02d -%d分 · 得分%+d",
+             g_level_reveals, penalty, elapsed / 60, elapsed % 60, timePenalty, net);
+    show_level_summary(summary);
     cloze_event("level_score", "JOY");
     char ld[32];
     snprintf(ld, sizeof(ld), "通过L%d", level);
@@ -5267,6 +5310,7 @@ static void cloze_submit_level() {
         cloze_award_level(g_cloze_level);
         cloze_progress::update(g_cloze_group, g_cloze_idx, g_cloze_level, 0,
                                g_seen_pages, g_level_reveals, 1);
+        show_completion_badge(cloze_progress::total_score());
         cloze_event("level_complete", "JOY");
         g_word_reveal = false;
         return;
