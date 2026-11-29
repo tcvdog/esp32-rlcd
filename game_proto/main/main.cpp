@@ -5979,15 +5979,18 @@ static void handleWordInput() {
         if (in.k3 && !prevIn.k3) g_word_reveal = !g_word_reveal;
         if (in.k1 && !prevIn.k1) { g_word_idx = (g_word_idx + GRAMMAR_COUNT - 1) % GRAMMAR_COUNT; g_word_reveal = false; }
         if (in.k2 && !prevIn.k2) { g_word_idx = (g_word_idx + 1) % GRAMMAR_COUNT; g_word_reveal = false; }
-        if (in.k4 && !prevIn.k4) { g_mode = MODE_WORD_MENU; g_word_reveal = false; }
+        if (in.k4 && !prevIn.k4) { g_mode = MODE_GRAMMAR_MENU; g_word_reveal = false; }
         prevIn = in;
         return;
     }
     if (in.k3 && !prevIn.k3) g_word_reveal = !g_word_reveal;
     if (in.k2 && !prevIn.k2 && g_word_level < 2) word_audio_toggle();
-    if (in.k4 && !prevIn.k4) { g_mode = MODE_WORD_MENU; g_word_reveal = false; }
-    if (in.up && !prevIn.up) { g_word_level = (g_word_level + 3) % 4; g_word_idx = 0; g_word_reveal = false; }
-    if (in.down && !prevIn.down) { g_word_level = (g_word_level + 1) % 4; g_word_idx = 0; g_word_reveal = false; }
+    if (in.k4 && !prevIn.k4) {
+        if (g_word_level < 2) g_mode = MODE_ENGLISH_MENU;
+        else if (g_word_level == 2) g_mode = MODE_SCIENCE_MENU;
+        else g_mode = MODE_PHYSICS_MENU;
+        g_word_reveal = false;
+    }
     if ((in.x < 0 && prevIn.x >= 0) || (in.x > 0 && prevIn.x <= 0)) {
         int cnt = word_level_count(g_word_level);
         g_word_idx = (g_word_idx + (in.x > 0 ? 1 : cnt - 1)) % cnt;
