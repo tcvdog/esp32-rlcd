@@ -25,7 +25,7 @@ id,category,sentence,answer,zh,context
 24,代词,I saw ___ at the park.,them,我在公园看到他们。,Tom and Lily were at the park.
 25,代词,The teacher helped ___.,us,老师帮助了我们。,We were lost. The teacher showed us the way.
 26,介词,I get up ___ 7 o'clock.,at,我七点起床。,I wake up early.
-27,介词,We have English ___ Monday.,on,我们星期一有英语课。,We study English on Monday.
+27,介词,We have English ___ Monday.,on,我们星期一有英语课。,We have English class at the start of the week.
 28,介词,My birthday is ___ May.,in,我的生日在五月。,My birthday is in May.
 29,介词,The stars come out ___ night.,at,星星在夜里出来。,It is dark outside.
 30,介词,I read English ___ the morning.,in,我早上读英语。,I read English before school.
@@ -56,7 +56,7 @@ id,category,sentence,answer,zh,context
 55,冠词,We go to ___ school every day.,—,我们每天去上学。,We are students.
 56,冠词,I have ___ breakfast at seven.,—,我七点吃早饭。,I get up at seven and eat.
 57,冠词,I read books in ___ morning.,the,我早上读书。,I read before school.
-58,冠词,The baby sleeps at ___ night.,—,婴儿夜里睡觉。,The baby sleeps at night.
+58,冠词,The baby sleeps at ___ night.,—,婴儿夜里睡觉。,The baby sleeps when it is dark.
 59,冠词,This is ___ first day of school.,the,这是开学第一天。,School starts today.
 60,冠词,Only ___ few seats are left.,a,只剩几个座位。,Most seats are taken.
 61,冠词,There is only ___ little water.,a,只有一点水。,The glass is almost empty.
@@ -81,11 +81,11 @@ id,category,sentence,answer,zh,context
 80,助动词,___ you like tea?,Do,你喜欢茶吗？,I want to know if you like tea.
 81,助动词,___ she live here?,Does,她住在这里吗？,I want to know if she lives here.
 82,助动词,___ he call you yesterday?,Did,他昨天给你打电话了吗？,I want to know if he called yesterday.
-83,助动词,I ___ finished my homework.,have,我已经完成作业了。,I have just finished my homework.
-84,助动词,She ___ gone to school.,has,她已经去学校了。,She is not here. She has gone to school.
-85,助动词,They ___ left before we arrived.,had,我们到达前他们已经离开了。,They had left before we arrived.
+83,助动词,I ___ finished my homework.,have,我已经完成作业了。,My homework is finished now.
+84,助动词,She ___ gone to school.,has,她已经去学校了。,She is at school now.
+85,助动词,They ___ left before we arrived.,had,我们到达前他们已经离开了。,They were not there when we arrived.
 86,助动词,She ___ swim very well.,can,她游泳游得很好。,She is a good swimmer.
-87,助动词,You ___ wear a helmet.,must,你必须戴头盔。,The rules say you must wear a helmet.
+87,助动词,You ___ wear a helmet.,must,你必须戴头盔。,The rules require a helmet.
 88,助动词,You ___ see a doctor.,should,你应该去看医生。,You look ill.
 89,助动词,It ___ rain later.,may,可能会下雨。,The sky is cloudy.
 90,助动词,We ___ visit tomorrow.,will,我们明天会去拜访。,We have plans for tomorrow.
