@@ -5655,11 +5655,12 @@ static void drawGrammarCard() {
     ui::mono(248, 54, ib);
     u8g2_DrawHLine(g, 8, 62, 384);
 
+    u8g2_SetFont(g, u8g2_font_9x15_tf);
+    ui::label12(10, 78, "语境");
+    draw_wrapped_english(c.context, 10, 94, 380, 16, 2);
     u8g2_SetFont(g, u8g2_font_10x20_tf);
     int lineH = 28;
-    int lines = grammar_line_count(c.sentence, c.answer);
-    int y = 94 + ((5 - lines) * lineH) / 2;
-    if (y < 94) y = 94;
+    int y = 138;
     int x = 12;
     const char *p = c.sentence;
     while (*p) {
