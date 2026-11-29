@@ -4458,7 +4458,8 @@ static void handleUserSelect() {
     prevIn = in;
 }
 
-static void drawSimpleMenu(const char *title, const char *mono, const char *items[], int n, int sel) {
+static void drawSimpleMenu(const char *title, const char *mono, const char *items[], int n, int sel,
+                           const char *subs[] = nullptr) {
     ui::setInk(ui::Ink::Black);
     ui::label16(10, 42, title);
     ui::mono(112, 41, mono);
@@ -4473,6 +4474,7 @@ static void drawSimpleMenu(const char *title, const char *mono, const char *item
         char num[16]; snprintf(num, sizeof(num), "%02d", i + 1);
         ui::mono(x + 10, y + 18, num);
         ui::label16(x + 46, y + 24, items[i]);
+        if (subs && subs[i]) ui::label12(x + 12, y + h - 10, subs[i]);
         if (i == sel) ui::mono(x + w - 24, y + 46, ">");
         ui::setInk(ui::Ink::Black);
     }
@@ -4484,7 +4486,8 @@ static void drawEnglishMenu() {
 }
 static void drawGrammarMenu() {
     static const char *it[] = { "代词", "介词", "冠词", "助动词" };
-    drawSimpleMenu("英语语法", "GRAMMAR // TYPE", it, 4, g_grammar_sel);
+    static const char *subs[] = { "25 题", "25 题", "25 题", "25 题" };
+    drawSimpleMenu("英语语法", "GRAMMAR // TYPE", it, 4, g_grammar_sel, subs);
 }
 static void drawScienceMenu() {
     static const char *it[] = { "数学", "物理" };
@@ -5753,8 +5756,8 @@ static void drawGrammarCard() {
     ui::setInk(ui::Ink::Black);
     ui::label12(10, 54, "语法镂空");
     ui::label12(112, 54, c.category);
-    char ib[32];
-    snprintf(ib, sizeof(ib), "GRAMMAR %d/%d", g_word_idx + 1, GRAMMAR_COUNT);
+    char ib[40];
+    snprintf(ib, sizeof(ib), "GRAMMAR %d/%d %s", g_word_idx + 1, GRAMMAR_COUNT, c.grade);
     ui::mono(248, 54, ib);
     u8g2_DrawHLine(g, 8, 62, 384);
 
