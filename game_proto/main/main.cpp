@@ -481,7 +481,7 @@ static float lastTapAt = -10.0f;
 
 enum { MODE_MENU = 0, MODE_GAME = 1, MODE_WORD = 2, MODE_SETTINGS = 3, MODE_VOICE = 4, MODE_NOTES = 5, MODE_PHYSICS = 6, MODE_INFO = 7, MODE_HELP = 8, MODE_FEEDBACK = 9, MODE_WIFI = 10, MODE_FILES = 11, MODE_IMAGE = 12, MODE_MUSIC = 13, MODE_SETTINGS_CTRL = 14, MODE_SURVEY_MENU = 16, MODE_SURVEY = 17, MODE_SURVEY_REPORT = 18, MODE_VIDEO = 19, MODE_CLOZE_MENU = 20, MODE_CLOZE_LIST = 21, MODE_CLOZE_STATS = 22, MODE_USER_SELECT = 23,
     MODE_ENGLISH_MENU = 24, MODE_GRAMMAR_MENU = 25, MODE_SCIENCE_MENU = 26,
-    MODE_PHYSICS_MENU = 27, MODE_TOOLS_MENU = 28 };
+    MODE_PHYSICS_MENU = 27, MODE_TOOLS_MENU = 28, MODE_GRAMMAR_POINTS = 29 };
 static int g_mode = MODE_USER_SELECT;
 static int g_user = 0;
 static const char *g_user_names[3] = { "测试", "淘淘", "乐乐" };
@@ -489,6 +489,9 @@ static int g_user_sel = 0;
 static int g_menu_sel = 0;
 static int g_english_sel = 0;
 static int g_grammar_sel = 0;
+static int g_grammar_stage = 0;
+static int g_grammar_point_sel = 0;
+static int g_grammar_point_page = 0;
 static int g_science_sel = 0;
 static int g_physics_menu_sel = 0;
 static int g_tools_sel = 0;
@@ -2371,7 +2374,8 @@ static esp_err_t ota_menu_get(httpd_req_t *req) {
                 char ix[8] = {0};
                 if (httpd_query_key_value(q, "idx", ix, sizeof(ix)) == ESP_OK) {
                     int iv = atoi(ix);
-                    g_word_idx = iv < 0 ? 0 : (iv > word_level_count(4) - 1 ? word_level_count(4) - 1 : iv);
+                    int maxidx = word_level_count(g_word_level) - 1;
+                    g_word_idx = iv < 0 ? 0 : (iv > maxidx ? maxidx : iv);
                 }
                 char qe[8] = {0};
                 if (httpd_query_key_value(q, "explain", qe, sizeof(qe)) == ESP_OK && atoi(qe))
@@ -2417,8 +2421,18 @@ static esp_err_t ota_menu_get(httpd_req_t *req) {
         else if (sel == 1) {
             g_mode = MODE_ENGLISH_MENU;
             char gm[8] = {0};
-            if (httpd_query_key_value(q, "grammar", gm, sizeof(gm)) == ESP_OK && atoi(gm))
-                g_mode = MODE_GRAMMAR_MENU;
+            if (httpd_query_key_value(q, "grammar", gm, sizeof(gm)) == ESP_OK && atoi(gm)) {
+                char gs[8] = {0}, gp[8] = {0};
+                if (httpd_query_key_value(q, "stage", gs, sizeof(gs)) == ESP_OK) {
+                    g_grammar_stage = atoi(gs);
+                    if (g_grammar_stage < 0) g_grammar_stage = 0;
+                    if (g_grammar_stage > 2) g_grammar_stage = 2;
+                }
+                if (httpd_query_key_value(q, "points", gp, sizeof(gp)) == ESP_OK && atoi(gp))
+                    g_mode = MODE_GRAMMAR_POINTS;
+                else
+                    g_mode = MODE_GRAMMAR_MENU;
+            }
         }
         else if (sel == 2) g_mode = MODE_SCIENCE_MENU;
         else if (sel == 3) g_mode = MODE_CLOZE_STATS;
@@ -3102,6 +3116,7 @@ static const char *uiPathForMode() {
         case MODE_USER_SELECT: return "SYS // USER";
         case MODE_ENGLISH_MENU: return "SYS // ENGLISH";
         case MODE_GRAMMAR_MENU: return "SYS // GRAMMAR";
+        case MODE_GRAMMAR_POINTS: return "SYS // GRAMMAR // POINT";
         case MODE_SCIENCE_MENU: return "SYS // SCIENCE";
         case MODE_PHYSICS_MENU: return "SYS // PHYSICS";
         case MODE_TOOLS_MENU: return "SYS // TOOLS";
@@ -3210,8 +3225,8 @@ static void uiDrawFrame() {
     } else if (g_mode == MODE_CLOZE_STATS) {
         uiBottomKey(150, "K4", "BACK");
     } else if (g_mode == MODE_ENGLISH_MENU || g_mode == MODE_GRAMMAR_MENU ||
-               g_mode == MODE_SCIENCE_MENU || g_mode == MODE_PHYSICS_MENU ||
-               g_mode == MODE_TOOLS_MENU) {
+               g_mode == MODE_GRAMMAR_POINTS || g_mode == MODE_SCIENCE_MENU ||
+               g_mode == MODE_PHYSICS_MENU || g_mode == MODE_TOOLS_MENU) {
         uiBottomKey(6, "JOY", "MOVE");
         uiBottomKey(150, "K3", "OPEN");
         uiBottomKey(300, "K4", "BACK");
@@ -4484,10 +4499,45 @@ static void drawEnglishMenu() {
     static const char *it[] = { "语法", "KET", "PET" };
     drawSimpleMenu("英语", "ENGLISH", it, 3, g_english_sel);
 }
+static const int GRAMMAR_STAGE_START[3] = { 0, 36, 94 };
+static const int GRAMMAR_STAGE_POINTS[3] = { 18, 29, 16 };
+static const char *GRAMMAR_STAGE_NAME[3] = { "小学", "初中", "高中" };
+
 static void drawGrammarMenu() {
-    static const char *it[] = { "代词", "介词", "冠词", "助动词" };
-    static const char *subs[] = { "25 题", "25 题", "25 题", "25 题" };
-    drawSimpleMenu("英语语法", "GRAMMAR // TYPE", it, 4, g_grammar_sel, subs);
+    static const char *it[] = { "小学", "初中", "高中" };
+    static const char *subs[] = { "36 题", "58 题", "32 题" };
+    drawSimpleMenu("英语语法", "GRAMMAR // STAGE", it, 3, g_grammar_sel, subs);
+}
+
+static void drawGrammarPointMenu() {
+    int start = GRAMMAR_STAGE_START[g_grammar_stage];
+    int points = GRAMMAR_STAGE_POINTS[g_grammar_stage];
+    if (g_grammar_point_sel < 0) g_grammar_point_sel = 0;
+    if (g_grammar_point_sel >= points) g_grammar_point_sel = points - 1;
+    g_grammar_point_page = g_grammar_point_sel / 6;
+    int first = g_grammar_point_page * 6;
+    ui::setInk(ui::Ink::Black);
+    ui::label16(10, 42, "语法点");
+    ui::label12(96, 42, GRAMMAR_STAGE_NAME[g_grammar_stage]);
+    char hb[40]; snprintf(hb, sizeof(hb), "%d/%d", g_grammar_point_sel + 1, points);
+    ui::mono(330, 42, hb);
+    u8g2_DrawHLine(g, 8, 48, 384);
+    for (int row = 0; row < 6; ++row) {
+        int p = first + row;
+        if (p >= points) break;
+        const GrammarCard &c = GRAMMAR_CARDS[start + p * 2];
+        int y = 58 + row * 32;
+        bool sel = (p == g_grammar_point_sel);
+        ui::card(10, y, 380, 28, sel);
+        char num[16]; snprintf(num, sizeof(num), "%02d", p + 1);
+        ui::mono(20, y + 19, num);
+        ui::label12(52, y + 19, c.point);
+        ui::label12(286, y + 19, c.grade);
+        ui::label12(336, y + 19, "2 题");
+        ui::setInk(ui::Ink::Black);
+    }
+    char fb[40]; snprintf(fb, sizeof(fb), "%d/%d", g_grammar_point_page + 1, (points + 5) / 6);
+    ui::mono(8, 266, fb);
 }
 static void drawScienceMenu() {
     static const char *it[] = { "数学", "物理" };
@@ -4514,12 +4564,31 @@ static void handleEnglishMenu() {
 }
 static void handleGrammarMenu() {
     if (in.k4 && !prevIn.k4) { g_mode = MODE_ENGLISH_MENU; prevIn = in; return; }
-    if (in.x < 0 && prevIn.x >= 0) g_grammar_sel ^= 1;
-    if (in.x > 0 && prevIn.x <= 0) g_grammar_sel ^= 1;
-    if (in.up && !prevIn.up) g_grammar_sel = (g_grammar_sel + 2) % 4;
-    if (in.down && !prevIn.down) g_grammar_sel = (g_grammar_sel + 2) % 4;
+    if (in.up && !prevIn.up) g_grammar_sel = (g_grammar_sel + 2) % 3;
+    if (in.down && !prevIn.down) g_grammar_sel = (g_grammar_sel + 1) % 3;
     if (in.k3 && !prevIn.k3) {
-        g_word_level = 5; g_word_idx = g_grammar_sel * 25; g_word_reveal = false; g_grammar_explain = false; g_mode = MODE_WORD;
+        g_grammar_stage = g_grammar_sel;
+        g_grammar_point_sel = 0;
+        g_grammar_point_page = 0;
+        g_mode = MODE_GRAMMAR_POINTS;
+    }
+    prevIn = in;
+}
+
+static void handleGrammarPointMenu() {
+    int points = GRAMMAR_STAGE_POINTS[g_grammar_stage];
+    if (in.k4 && !prevIn.k4) { g_mode = MODE_GRAMMAR_MENU; prevIn = in; return; }
+    if (in.up && !prevIn.up) g_grammar_point_sel = (g_grammar_point_sel + points - 1) % points;
+    if (in.down && !prevIn.down) g_grammar_point_sel = (g_grammar_point_sel + 1) % points;
+    if (in.x < 0 && prevIn.x >= 0 && g_grammar_point_sel >= 6) g_grammar_point_sel -= 6;
+    if (in.x > 0 && prevIn.x <= 0 && g_grammar_point_sel + 6 < points) g_grammar_point_sel += 6;
+    if (in.k3 && !prevIn.k3) {
+        int start = GRAMMAR_STAGE_START[g_grammar_stage];
+        g_word_level = 5;
+        g_word_idx = start + g_grammar_point_sel * 2;
+        g_word_reveal = false;
+        g_grammar_explain = false;
+        g_mode = MODE_WORD;
     }
     prevIn = in;
 }
@@ -5694,11 +5763,11 @@ static int grammar_line_count(const char *sentence, const char *answer) {
 }
 
 static const char *grammar_rule(const char *cat) {
-    if (strcmp(cat, "代词") == 0)
+    if (strstr(cat, "代词"))
         return "代词作主语用主格，作动词或介词宾语用宾格；物主代词后接名词，名词性物主代词单独使用；主语和宾语同一人时用反身代词。";
-    if (strcmp(cat, "介词") == 0)
+    if (strstr(cat, "介词"))
         return "时间点常用 at，星期/日期用 on，月份/季节/年份用 in；地点和固定搭配需要整体记忆，如 good at、afraid of、different from。";
-    if (strcmp(cat, "冠词") == 0)
+    if (strstr(cat, "冠词"))
         return "辅音音素开头的单数可数名词前用 a，元音音素开头用 an；特指或独一无二用 the；固定短语可能用零冠词。";
     return "be 随主语和时态变化；do/does/did 构成一般现在/过去时的疑问和否定；have/has/had 构成完成时；情态动词后接动词原形。";
 }
@@ -5727,7 +5796,7 @@ static void drawGrammarExplain() {
     const GrammarCard &c = GRAMMAR_CARDS[g_word_idx];
     ui::setInk(ui::Ink::Black);
     ui::label16(10, 46, "语法解释");
-    ui::label12(112, 45, c.category);
+    ui::label12(112, 45, c.point);
     ui::mono(286, 45, "EXPLAIN");
     u8g2_DrawHLine(g, 8, 56, 384);
 
@@ -5745,7 +5814,7 @@ static void drawGrammarExplain() {
 
     ui::label12(10, 216, "规则");
     u8g2_SetFont(g, u8g2_font_wqy12_t_gb2312);
-    draw_wrapped_utf8(grammar_rule(c.category), 10, 232, 380, 16, 2);
+    draw_wrapped_utf8(grammar_rule(c.point), 10, 232, 380, 16, 2);
     ui::label12(138, 264, "K4 返回卡片");
 }
 
@@ -5754,11 +5823,10 @@ static void drawGrammarCard() {
     if (g_word_idx >= GRAMMAR_COUNT) g_word_idx = GRAMMAR_COUNT - 1;
     const GrammarCard &c = GRAMMAR_CARDS[g_word_idx];
     ui::setInk(ui::Ink::Black);
-    ui::label12(10, 54, "语法镂空");
-    ui::label12(112, 54, c.category);
-    char ib[40];
-    snprintf(ib, sizeof(ib), "GRAMMAR %d/%d %s", g_word_idx + 1, GRAMMAR_COUNT, c.grade);
-    ui::mono(248, 54, ib);
+    ui::label12(10, 54, c.point);
+    char ib[32];
+    snprintf(ib, sizeof(ib), "%d/%d %s", g_word_idx + 1, GRAMMAR_COUNT, c.grade);
+    ui::mono(300, 54, ib);
     u8g2_DrawHLine(g, 8, 62, 384);
 
     static const uint8_t *ctxFonts[] = {
@@ -5990,7 +6058,7 @@ static void handleWordInput() {
         if (in.k3 && !prevIn.k3) g_word_reveal = !g_word_reveal;
         if (in.x < 0 && prevIn.x >= 0) { g_word_idx = (g_word_idx + GRAMMAR_COUNT - 1) % GRAMMAR_COUNT; g_word_reveal = false; }
         if (in.x > 0 && prevIn.x <= 0) { g_word_idx = (g_word_idx + 1) % GRAMMAR_COUNT; g_word_reveal = false; }
-        if (in.k4 && !prevIn.k4) { g_mode = MODE_GRAMMAR_MENU; g_word_reveal = false; g_grammar_explain = false; }
+        if (in.k4 && !prevIn.k4) { g_mode = MODE_GRAMMAR_POINTS; g_word_reveal = false; g_grammar_explain = false; }
         prevIn = in;
         return;
     }
@@ -9416,7 +9484,7 @@ static void goBack() {
     if (g_mode == MODE_CLOZE_LIST) { g_mode = MODE_CLOZE_MENU; return; }
     if (g_mode == MODE_CLOZE_MENU) { g_mode = MODE_MENU; return; }
     if (g_mode == MODE_WORD) {
-        if (g_word_level == 5) { g_mode = MODE_GRAMMAR_MENU; return; }
+        if (g_word_level == 5) { g_mode = MODE_GRAMMAR_POINTS; return; }
         if (g_word_level == 3) { g_mode = MODE_PHYSICS_MENU; return; }
         if (g_word_level == 2) { g_mode = MODE_SCIENCE_MENU; return; }
         if (g_word_level == 1 || g_word_level == 0) { g_mode = MODE_ENGLISH_MENU; return; }
@@ -9429,6 +9497,7 @@ static void goBack() {
         }
         g_mode = MODE_MENU; return;
     }
+    if (g_mode == MODE_GRAMMAR_POINTS) { g_mode = MODE_GRAMMAR_MENU; return; }
     if (g_mode == MODE_ENGLISH_MENU || g_mode == MODE_GRAMMAR_MENU ||
         g_mode == MODE_SCIENCE_MENU || g_mode == MODE_PHYSICS_MENU ||
         g_mode == MODE_TOOLS_MENU) { g_mode = (g_mode == MODE_GRAMMAR_MENU) ? MODE_ENGLISH_MENU :
@@ -9617,6 +9686,12 @@ static void gameTask(void *arg) {
             u8g2_ClearBuffer(g);
             u8g2_SetDrawColor(g, 1);
             drawClozeStats();
+            presentFrame();
+        } else if (g_mode == MODE_GRAMMAR_POINTS) {
+            handleGrammarPointMenu();
+            u8g2_ClearBuffer(g);
+            u8g2_SetDrawColor(g, 1);
+            drawGrammarPointMenu();
             presentFrame();
         } else if (g_mode == MODE_WORD) {
             handleWordInput();
