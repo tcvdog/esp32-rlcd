@@ -479,12 +479,19 @@ static float qcfDownAt = -10.0f;
 static int lastTapDir = 0;
 static float lastTapAt = -10.0f;
 
-enum { MODE_MENU = 0, MODE_GAME = 1, MODE_WORD = 2, MODE_SETTINGS = 3, MODE_VOICE = 4, MODE_NOTES = 5, MODE_PHYSICS = 6, MODE_INFO = 7, MODE_HELP = 8, MODE_FEEDBACK = 9, MODE_WIFI = 10, MODE_FILES = 11, MODE_IMAGE = 12, MODE_MUSIC = 13, MODE_SETTINGS_CTRL = 14, MODE_WORD_MENU = 15, MODE_SURVEY_MENU = 16, MODE_SURVEY = 17, MODE_SURVEY_REPORT = 18, MODE_VIDEO = 19, MODE_CLOZE_MENU = 20, MODE_CLOZE_LIST = 21, MODE_CLOZE_STATS = 22, MODE_USER_SELECT = 23 };
+enum { MODE_MENU = 0, MODE_GAME = 1, MODE_WORD = 2, MODE_SETTINGS = 3, MODE_VOICE = 4, MODE_NOTES = 5, MODE_PHYSICS = 6, MODE_INFO = 7, MODE_HELP = 8, MODE_FEEDBACK = 9, MODE_WIFI = 10, MODE_FILES = 11, MODE_IMAGE = 12, MODE_MUSIC = 13, MODE_SETTINGS_CTRL = 14, MODE_WORD_MENU = 15, MODE_SURVEY_MENU = 16, MODE_SURVEY = 17, MODE_SURVEY_REPORT = 18, MODE_VIDEO = 19, MODE_CLOZE_MENU = 20, MODE_CLOZE_LIST = 21, MODE_CLOZE_STATS = 22, MODE_USER_SELECT = 23,
+    MODE_ENGLISH_MENU = 24, MODE_GRAMMAR_MENU = 25, MODE_SCIENCE_MENU = 26,
+    MODE_PHYSICS_MENU = 27, MODE_TOOLS_MENU = 28 };
 static int g_mode = MODE_USER_SELECT;
 static int g_user = 0;
 static const char *g_user_names[3] = { "测试", "淘淘", "乐乐" };
 static int g_user_sel = 0;
 static int g_menu_sel = 0;
+static int g_english_sel = 0;
+static int g_grammar_sel = 0;
+static int g_science_sel = 0;
+static int g_physics_menu_sel = 0;
+static int g_tools_sel = 0;
 static uint8_t g_volume = 100;
 static uint8_t g_contrast = 128;
 static int g_set_sel = 0;
@@ -2405,14 +2412,16 @@ static esp_err_t ota_menu_get(httpd_req_t *req) {
                 }
             } else g_mode = MODE_WORD_MENU;
         }
-        else if (sel == 1) g_mode = MODE_PHYSICS;
-        else if (sel == 2) files_enter();
-        else if (sel == 3) music_enter();
-        else if (sel == 4) {
-            g_mode = MODE_SURVEY_MENU;
-            char st[8] = {0};
-            if (httpd_query_key_value(q, "start", st, sizeof(st)) == ESP_OK && atoi(st)) survey_start();
+        else if (sel == 1) {
+            g_mode = MODE_ENGLISH_MENU;
+            char gm[8] = {0};
+            if (httpd_query_key_value(q, "grammar", gm, sizeof(gm)) == ESP_OK && atoi(gm))
+                g_mode = MODE_GRAMMAR_MENU;
         }
+        else if (sel == 2) g_mode = MODE_SCIENCE_MENU;
+        else if (sel == 3) g_mode = MODE_CLOZE_STATS;
+        else if (sel == 4) g_mode = MODE_TOOLS_MENU;
+        else if (sel == 99) g_mode = MODE_MENU;
         else if (sel == 5) {
             char sub[8] = {0};
             int sv = 0;
@@ -3090,6 +3099,11 @@ static const char *uiPathForMode() {
         case MODE_CLOZE_LIST: return "SYS // FLASH // LIST";
         case MODE_CLOZE_STATS: return "SYS // FLASH // STATS";
         case MODE_USER_SELECT: return "SYS // USER";
+        case MODE_ENGLISH_MENU: return "SYS // ENGLISH";
+        case MODE_GRAMMAR_MENU: return "SYS // GRAMMAR";
+        case MODE_SCIENCE_MENU: return "SYS // SCIENCE";
+        case MODE_PHYSICS_MENU: return "SYS // PHYSICS";
+        case MODE_TOOLS_MENU: return "SYS // TOOLS";
         case MODE_PHYSICS: return "SYS // PHYSICS";
         case MODE_SETTINGS: return "SYS // CONFIG";
         case MODE_SETTINGS_CTRL: return "SYS // CONFIG // OUTPUT";
@@ -3186,6 +3200,12 @@ static void uiDrawFrame() {
         uiBottomKey(300, "K4", "BACK");
     } else if (g_mode == MODE_CLOZE_STATS) {
         uiBottomKey(150, "K4", "BACK");
+    } else if (g_mode == MODE_ENGLISH_MENU || g_mode == MODE_GRAMMAR_MENU ||
+               g_mode == MODE_SCIENCE_MENU || g_mode == MODE_PHYSICS_MENU ||
+               g_mode == MODE_TOOLS_MENU) {
+        uiBottomKey(6, "JOY", "MOVE");
+        uiBottomKey(150, "K3", "OPEN");
+        uiBottomKey(300, "K4", "BACK");
     } else if (g_mode == MODE_USER_SELECT) {
         uiBottomKey(6, "JOY", "MOVE");
         uiBottomKey(150, "K3", "ENTER");
@@ -4427,6 +4447,100 @@ static void handleUserSelect() {
     prevIn = in;
 }
 
+static void drawSimpleMenu(const char *title, const char *mono, const char *items[], int n, int sel) {
+    ui::setInk(ui::Ink::Black);
+    ui::label16(10, 42, title);
+    ui::mono(112, 41, mono);
+    char c[16]; snprintf(c, sizeof(c), "%02d", n); ui::mono(340, 41, c);
+    u8g2_DrawHLine(g, 8, 48, 384);
+    for (int i = 0; i < n; ++i) {
+        int x = 10, y, w = 380, h = 60;
+        if (n == 2) { y = 72 + i * 88; h = 72; }
+        else if (n == 3) { y = 60 + i * 68; h = 60; }
+        else { x = (i % 2) ? 204 : 10; y = 64 + (i / 2) * 92; w = 186; h = 80; }
+        ui::card(x, y, w, h, i == sel);
+        char num[16]; snprintf(num, sizeof(num), "%02d", i + 1);
+        ui::mono(x + 10, y + 18, num);
+        ui::label16(x + 46, y + 24, items[i]);
+        if (i == sel) ui::mono(x + w - 24, y + 46, ">");
+        ui::setInk(ui::Ink::Black);
+    }
+}
+
+static void drawEnglishMenu() {
+    static const char *it[] = { "语法", "KET", "PET" };
+    drawSimpleMenu("英语", "ENGLISH", it, 3, g_english_sel);
+}
+static void drawGrammarMenu() {
+    static const char *it[] = { "代词", "介词", "冠词", "助动词" };
+    drawSimpleMenu("英语语法", "GRAMMAR // TYPE", it, 4, g_grammar_sel);
+}
+static void drawScienceMenu() {
+    static const char *it[] = { "数学", "物理" };
+    drawSimpleMenu("数理", "SCIENCE", it, 2, g_science_sel);
+}
+static void drawPhysicsSubjectMenu() {
+    static const char *it[] = { "知识卡", "物理实验" };
+    drawSimpleMenu("物理", "PHYSICS", it, 2, g_physics_menu_sel);
+}
+static void drawToolsMenu() {
+    static const char *it[] = { "SD 卡", "音乐", "调查问卷" };
+    drawSimpleMenu("工具", "TOOLS", it, 3, g_tools_sel);
+}
+
+static void handleEnglishMenu() {
+    if (in.k4 && !prevIn.k4) { g_mode = MODE_MENU; prevIn = in; return; }
+    if (in.up && !prevIn.up) g_english_sel = (g_english_sel + 2) % 3;
+    if (in.down && !prevIn.down) g_english_sel = (g_english_sel + 1) % 3;
+    if (in.k3 && !prevIn.k3) {
+        if (g_english_sel == 0) g_mode = MODE_GRAMMAR_MENU;
+        else { g_word_level = g_english_sel - 1; g_word_idx = 0; g_word_reveal = false; g_mode = MODE_WORD; }
+    }
+    prevIn = in;
+}
+static void handleGrammarMenu() {
+    if (in.k4 && !prevIn.k4) { g_mode = MODE_ENGLISH_MENU; prevIn = in; return; }
+    if (in.x < 0 && prevIn.x >= 0) g_grammar_sel ^= 1;
+    if (in.x > 0 && prevIn.x <= 0) g_grammar_sel ^= 1;
+    if (in.up && !prevIn.up) g_grammar_sel = (g_grammar_sel + 2) % 4;
+    if (in.down && !prevIn.down) g_grammar_sel = (g_grammar_sel + 2) % 4;
+    if (in.k3 && !prevIn.k3) {
+        g_word_level = 5; g_word_idx = g_grammar_sel * 25; g_word_reveal = false; g_mode = MODE_WORD;
+    }
+    prevIn = in;
+}
+static void handleScienceMenu() {
+    if (in.k4 && !prevIn.k4) { g_mode = MODE_MENU; prevIn = in; return; }
+    if (in.up && !prevIn.up) g_science_sel = (g_science_sel + 1) % 2;
+    if (in.down && !prevIn.down) g_science_sel = (g_science_sel + 1) % 2;
+    if (in.k3 && !prevIn.k3) {
+        if (g_science_sel == 0) { g_word_level = 2; g_word_idx = 0; g_word_reveal = false; g_mode = MODE_WORD; }
+        else g_mode = MODE_PHYSICS_MENU;
+    }
+    prevIn = in;
+}
+static void handlePhysicsSubjectMenu() {
+    if (in.k4 && !prevIn.k4) { g_mode = MODE_SCIENCE_MENU; prevIn = in; return; }
+    if (in.up && !prevIn.up) g_physics_menu_sel = (g_physics_menu_sel + 1) % 2;
+    if (in.down && !prevIn.down) g_physics_menu_sel = (g_physics_menu_sel + 1) % 2;
+    if (in.k3 && !prevIn.k3) {
+        if (g_physics_menu_sel == 0) { g_word_level = 3; g_word_idx = 0; g_word_reveal = false; g_mode = MODE_WORD; }
+        else { g_phys_view = 0; g_phys_cat = 0; g_phys_sel = 0; g_mode = MODE_PHYSICS; }
+    }
+    prevIn = in;
+}
+static void handleToolsMenu() {
+    if (in.k4 && !prevIn.k4) { g_mode = MODE_MENU; prevIn = in; return; }
+    if (in.up && !prevIn.up) g_tools_sel = (g_tools_sel + 2) % 3;
+    if (in.down && !prevIn.down) g_tools_sel = (g_tools_sel + 1) % 3;
+    if (in.k3 && !prevIn.k3) {
+        if (g_tools_sel == 0) files_enter();
+        else if (g_tools_sel == 1) music_enter();
+        else g_mode = MODE_SURVEY_MENU;
+    }
+    prevIn = in;
+}
+
 static void drawMenu() {
     g_no_invert = false;
     g_dark_ui = false;
@@ -4446,8 +4560,8 @@ static void drawMenu() {
     u8g2_DrawHLine(g, 8, 52, 384);
     for (int x = 12; x < 392; x += 20) u8g2_DrawLine(g, x, 49, x, 52);
 
-    const char *labels[6] = { "闪卡记忆", "物理实验", "SD 卡", "音乐", "调查问卷", "设置" };
-    const char *codes[6] = { "FLASH", "PHYSICS", "FILES", "AUDIO", "SURVEY", "CONFIG" };
+    const char *labels[6] = { "古诗文", "英语", "数理", "学习记录", "工具", "设置" };
+    const char *codes[6] = { "POEM", "ENGLISH", "SCIENCE", "STATS", "TOOLS", "CONFIG" };
     const char *nums[6] = { "01", "02", "03", "04", "05", "06" };
     const int xs[2] = { 10, 204 }, ys[3] = { 60, 128, 196 };
     for (int i = 0; i < 6; ++i) {
@@ -4484,11 +4598,11 @@ static void handleMenuInput() {
 
     if (in.k3 && !prevIn.k3) {
         switch (g_menu_sel) {
-            case 0: g_word_cat_sel = 0; g_mode = MODE_WORD_MENU; break;
-            case 1: g_phys_view = 0; g_phys_cat = 0; g_phys_sel = 0; g_mode = MODE_PHYSICS; break;
-            case 2: files_enter(); break;
-            case 3: music_enter(); break;
-            case 4: g_mode = MODE_SURVEY_MENU; break;
+            case 0: g_cloze_menu_sel = 0; g_mode = MODE_CLOZE_MENU; break;
+            case 1: g_english_sel = 0; g_mode = MODE_ENGLISH_MENU; break;
+            case 2: g_science_sel = 0; g_mode = MODE_SCIENCE_MENU; break;
+            case 3: g_mode = MODE_CLOZE_STATS; break;
+            case 4: g_tools_sel = 0; g_mode = MODE_TOOLS_MENU; break;
             case 5: g_settings_sel = 0; g_mode = MODE_SETTINGS; break;
         }
     }
@@ -5435,31 +5549,28 @@ static void drawClozeMenu() {
     snprintf(hb, sizeof(hb), "总198·完成%d", totalDone);
     ui::label12(258, 42, hb);
     u8g2_DrawHLine(g, 8, 48, 384);
-    const char *names[5] = { "小学·低年级", "小学·中高年级", "初中", "高中", "学习统计" };
+    const char *names[4] = { "小学·低年级", "小学·中高年级", "初中", "高中" };
     const int totals[4] = { 14, 62, 63, 59 };
-    for (int i = 0; i < 5; ++i) {
-        int y = 58 + i * 38;
+    for (int i = 0; i < 4; ++i) {
+        int y = 58 + i * 42;
         bool sel = (i == g_cloze_menu_sel);
-        ui::card(10, y, 380, 32, sel);
+        ui::card(10, y, 380, 36, sel);
         char num[4]; snprintf(num, sizeof(num), "%02d", i + 1);
-        ui::mono(20, y + 20, num);
-        ui::label16(62, y + 22, names[i]);
+        ui::mono(20, y + 22, num);
+        ui::label16(62, y + 24, names[i]);
         char sub[48];
-        if (i < 4)
-            snprintf(sub, sizeof(sub), "%d 篇 · 完成 %d", totals[i], cloze_progress::completed(i + 1));
-        else
-            snprintf(sub, sizeof(sub), "进入/退出/页面");
-        ui::label12(250, y + 22, sub);
+        snprintf(sub, sizeof(sub), "%d 篇 · 完成 %d", totals[i], cloze_progress::completed(i + 1));
+        ui::label12(250, y + 24, sub);
         ui::setInk(ui::Ink::Black);
     }
 }
 
 static void handleClozeMenu() {
-    if (in.up && !prevIn.up) g_cloze_menu_sel = (g_cloze_menu_sel + 4) % 5;
-    if (in.down && !prevIn.down) g_cloze_menu_sel = (g_cloze_menu_sel + 1) % 5;
+    if (g_cloze_menu_sel < 0 || g_cloze_menu_sel > 3) g_cloze_menu_sel = 0;
+    if (in.up && !prevIn.up) g_cloze_menu_sel = (g_cloze_menu_sel + 3) % 4;
+    if (in.down && !prevIn.down) g_cloze_menu_sel = (g_cloze_menu_sel + 1) % 4;
     if (in.k3 && !prevIn.k3) {
         if (g_cloze_menu_sel == 0) cloze_enter_card(1, 0);
-        else if (g_cloze_menu_sel == 4) g_mode = MODE_CLOZE_STATS;
         else {
             g_cloze_group = g_cloze_menu_sel + 1;
             g_cloze_idx = 0;
@@ -5468,7 +5579,7 @@ static void handleClozeMenu() {
             g_mode = MODE_CLOZE_LIST;
         }
     }
-    if (in.k4 && !prevIn.k4) g_mode = MODE_WORD_MENU;
+    if (in.k4 && !prevIn.k4) g_mode = MODE_MENU;
     prevIn = in;
 }
 
@@ -9271,7 +9382,7 @@ static void goBack() {
     if (g_mode == MODE_PHYSICS) {
         if (g_phys_view != 0) g_phys_view = 0;
         else if (g_phys_cat != 0) { g_phys_cat = 0; g_phys_sel = 0; g_phys_off = 0; }
-        else g_mode = MODE_MENU;
+        else g_mode = MODE_PHYSICS_MENU;
         return;
     }
     if (g_mode == MODE_WIFI) { g_mode = MODE_SETTINGS; return; }
@@ -9279,10 +9390,14 @@ static void goBack() {
     if (g_mode == MODE_SURVEY_REPORT) { g_mode = MODE_SURVEY_MENU; return; }
     if (g_mode == MODE_SURVEY) { g_mode = MODE_SURVEY_MENU; return; }
     if (g_mode == MODE_SURVEY_MENU) { g_mode = MODE_MENU; return; }
-    if (g_mode == MODE_CLOZE_STATS) { g_mode = MODE_CLOZE_MENU; return; }
+    if (g_mode == MODE_CLOZE_STATS) { g_mode = MODE_MENU; return; }
     if (g_mode == MODE_CLOZE_LIST) { g_mode = MODE_CLOZE_MENU; return; }
-    if (g_mode == MODE_CLOZE_MENU) { g_mode = MODE_WORD_MENU; return; }
+    if (g_mode == MODE_CLOZE_MENU) { g_mode = MODE_MENU; return; }
     if (g_mode == MODE_WORD) {
+        if (g_word_level == 5) { g_mode = MODE_GRAMMAR_MENU; return; }
+        if (g_word_level == 3) { g_mode = MODE_PHYSICS_MENU; return; }
+        if (g_word_level == 2) { g_mode = MODE_SCIENCE_MENU; return; }
+        if (g_word_level == 1 || g_word_level == 0) { g_mode = MODE_ENGLISH_MENU; return; }
         if (g_word_level == 4) {
             cloze_exit_card();
             g_cloze_list_sel = cloze_pos(g_cloze_group, g_cloze_idx);
@@ -9293,6 +9408,10 @@ static void goBack() {
         g_mode = MODE_WORD_MENU; return;
     }
     if (g_mode == MODE_WORD_MENU) { g_mode = MODE_MENU; return; }
+    if (g_mode == MODE_ENGLISH_MENU || g_mode == MODE_GRAMMAR_MENU ||
+        g_mode == MODE_SCIENCE_MENU || g_mode == MODE_PHYSICS_MENU ||
+        g_mode == MODE_TOOLS_MENU) { g_mode = (g_mode == MODE_GRAMMAR_MENU) ? MODE_ENGLISH_MENU :
+        (g_mode == MODE_PHYSICS_MENU ? MODE_SCIENCE_MENU : MODE_MENU); return; }
     if (g_mode == MODE_SETTINGS_CTRL) { g_mode = MODE_SETTINGS; return; }
     if (g_mode == MODE_SETTINGS) { g_mode = MODE_MENU; return; }
     if (g_mode == MODE_INFO || g_mode == MODE_HELP || g_mode == MODE_NOTES || g_mode == MODE_FEEDBACK) {
@@ -9413,6 +9532,16 @@ static void gameTask(void *arg) {
             u8g2_SetDrawColor(g, 1);
             drawSurvey();
             presentFrame();
+        } else if (g_mode == MODE_ENGLISH_MENU) {
+            handleEnglishMenu(); u8g2_ClearBuffer(g); u8g2_SetDrawColor(g, 1); drawEnglishMenu(); presentFrame();
+        } else if (g_mode == MODE_GRAMMAR_MENU) {
+            handleGrammarMenu(); u8g2_ClearBuffer(g); u8g2_SetDrawColor(g, 1); drawGrammarMenu(); presentFrame();
+        } else if (g_mode == MODE_SCIENCE_MENU) {
+            handleScienceMenu(); u8g2_ClearBuffer(g); u8g2_SetDrawColor(g, 1); drawScienceMenu(); presentFrame();
+        } else if (g_mode == MODE_PHYSICS_MENU) {
+            handlePhysicsSubjectMenu(); u8g2_ClearBuffer(g); u8g2_SetDrawColor(g, 1); drawPhysicsSubjectMenu(); presentFrame();
+        } else if (g_mode == MODE_TOOLS_MENU) {
+            handleToolsMenu(); u8g2_ClearBuffer(g); u8g2_SetDrawColor(g, 1); drawToolsMenu(); presentFrame();
         } else if (g_mode == MODE_WORD_MENU) {
             handleWordMenu();
             u8g2_ClearBuffer(g);
