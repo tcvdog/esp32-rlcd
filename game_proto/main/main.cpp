@@ -557,6 +557,7 @@ static int g_cloze_stat_page = -1;
 static bool g_cloze_large = false;
 static char g_toast_text[64];
 static uint32_t g_toast_until = 0;
+static bool g_grammar_explain = false;
 static uint32_t g_score_badge_until = 0;
 static char g_level_summary_text[128];
 static uint32_t g_level_summary_until = 0;
@@ -2372,6 +2373,9 @@ static esp_err_t ota_menu_get(httpd_req_t *req) {
                     int iv = atoi(ix);
                     g_word_idx = iv < 0 ? 0 : (iv > word_level_count(4) - 1 ? word_level_count(4) - 1 : iv);
                 }
+                char qe[8] = {0};
+                if (httpd_query_key_value(q, "explain", qe, sizeof(qe)) == ESP_OK && atoi(qe))
+                    g_grammar_explain = true;
                 char cl[8] = {0}, pg[8] = {0};
                 if (httpd_query_key_value(q, "cloze", cl, sizeof(cl)) == ESP_OK) {
                     g_cloze_level = atoi(cl);
@@ -3217,11 +3221,16 @@ static void uiDrawFrame() {
         uiBottomKey(300, "K4", "CANCEL");
     } else if (g_mode == MODE_WORD) {
         if (g_word_level == 5) {
-            uiBottomKey(4, "JOY", "CARD");
-            uiBottomKey(80, "K1", "PREV");
-            uiBottomKey(152, "K2", "NEXT");
-            uiBottomKey(230, "K3", "ANSWER");
-            uiBottomKey(316, "K4", "BACK");
+            if (g_grammar_explain) {
+                uiBottomKey(4, "JOY", "DOWN");
+                uiBottomKey(150, "K3", "CARD");
+                uiBottomKey(300, "K4", "CLOSE");
+            } else {
+                uiBottomKey(4, "JOY", "LEFT/RIGHT");
+                uiBottomKey(104, "K1", "EXPLAIN");
+                uiBottomKey(216, "K3", "ANSWER");
+                uiBottomKey(316, "K4", "BACK");
+            }
         } else if (g_word_level == 4) {
             uiBottomKey(4, "JOY", "PAGE");
             uiBottomKey(82, "K1", "PREV");
@@ -4507,7 +4516,7 @@ static void handleGrammarMenu() {
     if (in.up && !prevIn.up) g_grammar_sel = (g_grammar_sel + 2) % 4;
     if (in.down && !prevIn.down) g_grammar_sel = (g_grammar_sel + 2) % 4;
     if (in.k3 && !prevIn.k3) {
-        g_word_level = 5; g_word_idx = g_grammar_sel * 25; g_word_reveal = false; g_mode = MODE_WORD;
+        g_word_level = 5; g_word_idx = g_grammar_sel * 25; g_word_reveal = false; g_grammar_explain = false; g_mode = MODE_WORD;
     }
     prevIn = in;
 }
@@ -5681,6 +5690,44 @@ static int grammar_line_count(const char *sentence, const char *answer) {
     return lines;
 }
 
+static const char *grammar_rule(const char *cat) {
+    if (strcmp(cat, "代词") == 0)
+        return "代词作主语用主格，作动词或介词宾语用宾格；物主代词后接名词，名词性物主代词单独使用；主语和宾语同一人时用反身代词。";
+    if (strcmp(cat, "介词") == 0)
+        return "时间点常用 at，星期/日期用 on，月份/季节/年份用 in；地点和固定搭配需要整体记忆，如 good at、afraid of、different from。";
+    if (strcmp(cat, "冠词") == 0)
+        return "辅音音素开头的单数可数名词前用 a，元音音素开头用 an；特指或独一无二用 the；固定短语可能用零冠词。";
+    return "be 随主语和时态变化；do/does/did 构成一般现在/过去时的疑问和否定；have/has/had 构成完成时；情态动词后接动词原形。";
+}
+
+static void drawGrammarExplain() {
+    if (g_word_idx < 0) g_word_idx = 0;
+    if (g_word_idx >= GRAMMAR_COUNT) g_word_idx = GRAMMAR_COUNT - 1;
+    const GrammarCard &c = GRAMMAR_CARDS[g_word_idx];
+    ui::setInk(ui::Ink::Black);
+    ui::label16(10, 46, "语法解释");
+    ui::label12(112, 45, c.category);
+    ui::mono(286, 45, "EXPLAIN");
+    u8g2_DrawHLine(g, 8, 56, 384);
+
+    ui::label12(10, 76, "语境");
+    u8g2_SetFont(g, u8g2_font_9x15_tf);
+    draw_wrapped_english(c.context, 10, 92, 380, 16, 2);
+
+    ui::label12(10, 124, "答案");
+    u8g2_SetFont(g, u8g2_font_helvB18_tf);
+    u8g2_DrawStr(g, 10, 146, c.answer);
+
+    ui::label12(10, 170, "中文");
+    u8g2_SetFont(g, u8g2_font_wqy12_t_gb2312);
+    draw_wrapped_utf8(c.zh, 10, 186, 380, 16, 2);
+
+    ui::label12(10, 216, "规则");
+    u8g2_SetFont(g, u8g2_font_wqy12_t_gb2312);
+    draw_wrapped_utf8(grammar_rule(c.category), 10, 232, 380, 16, 2);
+    ui::label12(138, 264, "K4 返回卡片");
+}
+
 static void drawGrammarCard() {
     if (g_word_idx < 0) g_word_idx = 0;
     if (g_word_idx >= GRAMMAR_COUNT) g_word_idx = GRAMMAR_COUNT - 1;
@@ -5739,7 +5786,10 @@ static void drawGrammarCard() {
 }
 
 static void drawWord() {
-    if (g_word_level == 5) { drawGrammarCard(); return; }
+    if (g_word_level == 5) {
+        if (g_grammar_explain) drawGrammarExplain(); else drawGrammarCard();
+        return;
+    }
     if (g_word_level == 4) {
         if (g_cloze_group == 0) {
             drawChushi();
@@ -5895,10 +5945,19 @@ static void handleWordInput() {
         return;
     }
     if (g_word_level == 5) {
+        if (g_grammar_explain) {
+            if ((in.k4 && !prevIn.k4) || (in.k3 && !prevIn.k3) ||
+                (in.down && !prevIn.down)) g_grammar_explain = false;
+            prevIn = in;
+            return;
+        }
+        if ((in.up && !prevIn.up) || (in.k1 && !prevIn.k1)) {
+            g_grammar_explain = true; prevIn = in; return;
+        }
         if (in.k3 && !prevIn.k3) g_word_reveal = !g_word_reveal;
-        if (in.k1 && !prevIn.k1) { g_word_idx = (g_word_idx + GRAMMAR_COUNT - 1) % GRAMMAR_COUNT; g_word_reveal = false; }
-        if (in.k2 && !prevIn.k2) { g_word_idx = (g_word_idx + 1) % GRAMMAR_COUNT; g_word_reveal = false; }
-        if (in.k4 && !prevIn.k4) { g_mode = MODE_GRAMMAR_MENU; g_word_reveal = false; }
+        if (in.x < 0 && prevIn.x >= 0) { g_word_idx = (g_word_idx + GRAMMAR_COUNT - 1) % GRAMMAR_COUNT; g_word_reveal = false; }
+        if (in.x > 0 && prevIn.x <= 0) { g_word_idx = (g_word_idx + 1) % GRAMMAR_COUNT; g_word_reveal = false; }
+        if (in.k4 && !prevIn.k4) { g_mode = MODE_GRAMMAR_MENU; g_word_reveal = false; g_grammar_explain = false; }
         prevIn = in;
         return;
     }
