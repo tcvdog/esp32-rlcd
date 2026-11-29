@@ -2405,14 +2405,15 @@ static esp_err_t ota_menu_get(httpd_req_t *req) {
                 }
             } else g_mode = MODE_WORD_MENU;
         }
-        else if (sel == 1) files_enter();
-        else if (sel == 2) music_enter();
-        else if (sel == 3) {
+        else if (sel == 1) g_mode = MODE_PHYSICS;
+        else if (sel == 2) files_enter();
+        else if (sel == 3) music_enter();
+        else if (sel == 4) {
             g_mode = MODE_SURVEY_MENU;
             char st[8] = {0};
             if (httpd_query_key_value(q, "start", st, sizeof(st)) == ESP_OK && atoi(st)) survey_start();
         }
-        else if (sel == 4) {
+        else if (sel == 5) {
             char sub[8] = {0};
             int sv = 0;
             if (httpd_query_key_value(q, "sub", sub, sizeof(sub)) == ESP_OK) sv = atoi(sub);
@@ -2635,7 +2636,7 @@ static __attribute__((unused)) esp_err_t ota_game_get(httpd_req_t *req) {
     return ESP_OK;
 }
 
-static __attribute__((unused)) esp_err_t ota_physics_get(httpd_req_t *req) {
+static esp_err_t ota_physics_get(httpd_req_t *req) {
     char q[64] = {0};
     char v[16] = {0};
     int view = 1;
@@ -3023,6 +3024,7 @@ static void ota_start(void) {
     httpd_uri_t diag = { .uri = "/diag", .method = HTTP_GET, .handler = ota_diag_get, .user_ctx = NULL };
     httpd_uri_t sdg = { .uri = "/sdcard.txt", .method = HTTP_GET, .handler = ota_sd_get, .user_ctx = NULL };
     httpd_uri_t sdl = { .uri = "/sdcard.list", .method = HTTP_GET, .handler = ota_sd_list_get, .user_ctx = NULL };
+    httpd_uri_t phy = { .uri = "/physics", .method = HTTP_GET, .handler = ota_physics_get, .user_ctx = NULL };
     httpd_uri_t menu = { .uri = "/menu", .method = HTTP_GET, .handler = ota_menu_get, .user_ctx = NULL };
     httpd_uri_t wifi = { .uri = "/wifi", .method = HTTP_GET, .handler = ota_wifi_get, .user_ctx = NULL };
     httpd_uri_t files = { .uri = "/files", .method = HTTP_GET, .handler = ota_files_get, .user_ctx = NULL };
@@ -3043,6 +3045,7 @@ static void ota_start(void) {
     httpd_register_uri_handler(server, &diag);
     httpd_register_uri_handler(server, &sdg);
     httpd_register_uri_handler(server, &sdl);
+    httpd_register_uri_handler(server, &phy);
     httpd_register_uri_handler(server, &menu);
     httpd_register_uri_handler(server, &wifi);
     httpd_register_uri_handler(server, &files);
@@ -4439,23 +4442,22 @@ static void drawMenu() {
     ui::setInk(ui::Ink::Black);
     ui::label16(10, 46, "控制台");
     ui::mono(76, 45, "MAIN // MODULES");
-    ui::mono(340, 45, "05");
+    ui::mono(340, 45, "06");
     u8g2_DrawHLine(g, 8, 52, 384);
     for (int x = 12; x < 392; x += 20) u8g2_DrawLine(g, x, 49, x, 52);
 
-    const char *labels[5] = { "闪卡记忆", "SD 卡", "音乐", "调查问卷", "设置" };
-    const char *codes[5] = { "FLASH", "FILES", "AUDIO", "SURVEY", "CONFIG" };
-    const char *nums[5] = { "01", "02", "03", "04", "05" };
-    for (int i = 0; i < 5; ++i) {
-        int x = (i < 4) ? (i % 2 == 0 ? 10 : 204) : 10;
-        int y = (i < 4) ? (i / 2 == 0 ? 60 : 128) : 196;
-        int w = (i == 4) ? 380 : 186;
+    const char *labels[6] = { "闪卡记忆", "物理实验", "SD 卡", "音乐", "调查问卷", "设置" };
+    const char *codes[6] = { "FLASH", "PHYSICS", "FILES", "AUDIO", "SURVEY", "CONFIG" };
+    const char *nums[6] = { "01", "02", "03", "04", "05", "06" };
+    const int xs[2] = { 10, 204 }, ys[3] = { 60, 128, 196 };
+    for (int i = 0; i < 6; ++i) {
+        int x = xs[i % 2], y = ys[i / 2];
         bool sel = (i == g_menu_sel);
-        ui::card(x, y, w, 60, sel);
+        ui::card(x, y, 186, 60, sel);
         ui::mono(x + 10, y + 18, nums[i]);
         ui::label16(x + 42, y + 24, labels[i]);
         ui::mono(x + 10, y + 48, codes[i]);
-        if (sel) ui::mono(x + w - 26, y + 48, ">");
+        if (sel) ui::mono(x + 160, y + 48, ">");
         ui::setInk(ui::Ink::Black);
     }
 
@@ -4473,30 +4475,21 @@ static void handleMenuInput() {
         prevIn = in;
         return;
     }
-    if (g_menu_sel < 0 || g_menu_sel > 4) g_menu_sel = 0;
-    int row = (g_menu_sel < 4) ? g_menu_sel / 2 : 2;
-    int col = (g_menu_sel < 4) ? g_menu_sel % 2 : 0;
-    if (in.down && !prevIn.down) {
-        if (row == 0) row = 1;
-        else if (row == 1) row = 2;
-        else row = 0;
-    }
-    if (in.up && !prevIn.up) {
-        if (row == 0) row = 2;
-        else if (row == 1) row = 0;
-        else row = 1;
-    }
-    if (in.x < 0 && prevIn.x >= 0 && row < 2) col ^= 1;
-    if (in.x > 0 && prevIn.x <= 0 && row < 2) col ^= 1;
-    g_menu_sel = (row == 2) ? 4 : row * 2 + col;
+    int row = g_menu_sel / 2, col = g_menu_sel % 2;
+    if (in.down && !prevIn.down) row = (row + 1) % 3;
+    if (in.up && !prevIn.up) row = (row + 2) % 3;
+    if (in.x < 0 && prevIn.x >= 0) col ^= 1;
+    if (in.x > 0 && prevIn.x <= 0) col ^= 1;
+    g_menu_sel = row * 2 + col;
 
     if (in.k3 && !prevIn.k3) {
         switch (g_menu_sel) {
             case 0: g_word_cat_sel = 0; g_mode = MODE_WORD_MENU; break;
-            case 1: files_enter(); break;
-            case 2: music_enter(); break;
-            case 3: g_mode = MODE_SURVEY_MENU; break;
-            case 4: g_settings_sel = 0; g_mode = MODE_SETTINGS; break;
+            case 1: g_phys_view = 0; g_phys_cat = 0; g_phys_sel = 0; g_mode = MODE_PHYSICS; break;
+            case 2: files_enter(); break;
+            case 3: music_enter(); break;
+            case 4: g_mode = MODE_SURVEY_MENU; break;
+            case 5: g_settings_sel = 0; g_mode = MODE_SETTINGS; break;
         }
     }
     prevIn = in;
