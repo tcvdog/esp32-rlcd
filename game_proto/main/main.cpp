@@ -5842,10 +5842,10 @@ static void drawGrammarCard() {
         ctxH = ctxHs[i]; ctxLinesMax = ctxMax[i];
         if (ctxLines <= ctxMax[i]) break;
     }
-    draw_wrapped_english(c.context, 10, 88, 380, ctxH, ctxLinesMax);
+    draw_wrapped_english(c.context, 10, 100, 380, ctxH, ctxLinesMax);
     u8g2_SetFont(g, u8g2_font_helvB24_tf);
     int lineH = 32;
-    int y = 88 + ctxLines * ctxH + 8;
+    int y = 100 + ctxLines * ctxH + 8;
     int x = 12;
     const char *p = c.sentence;
     while (*p) {
@@ -5877,7 +5877,7 @@ static void drawGrammarCard() {
         x += totalW + 6;
     }
 
-    if (!g_word_reveal) ui::label12(140, 236, "K3 显示答案");
+    if (!g_word_reveal) ui::label12(140, 252, "K3 显示答案");
     char fb[32];
     snprintf(fb, sizeof(fb), "GRAMMAR %d/%d", g_word_idx + 1, GRAMMAR_COUNT);
     ui::mono(8, 266, fb);

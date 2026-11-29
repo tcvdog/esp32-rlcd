@@ -25,12 +25,12 @@ G023,P12,小学,P6,一般将来时,We ___ visit tomorrow.,will,,We have plans fo
 G024,P12,小学,P6,一般将来时,She ___ going to travel.,is,,Her ticket is ready.,她打算去旅行。,ready
 G025,P13,小学,P6,一般过去时,He ___ home yesterday.,went,,He was not at school yesterday.,他昨天回家了。,ready
 G026,P13,小学,P6,一般过去时,They ___ a movie last night.,watched,,The movie was on last night.,他们昨晚看了一部电影。,ready
-G027,P14,小学,P4,时间与地点介词,I get up ___ 7 o’clock.,at,,My alarm rings at seven.,我七点起床。,ready
+G027,P14,小学,P4,时间与地点介词,I get up ___ 7 o'clock.,at,,My alarm rings at seven.,我七点起床。,ready
 G028,P14,小学,P4,时间与地点介词,The cat is hiding ___ the table.,under,,The cat is not on the table.,猫躲在桌子下面。,ready
 G029,P15,小学,P4,特殊疑问句,___ is your name?,What,,Tell me your name.,你叫什么名字？,ready
 G030,P15,小学,P4,特殊疑问句,___ do you live?,Where,,Tell me your address.,你住在哪里？,ready
 G031,P16,小学,P5,祈使句,"___ the door, please.",Open,,The door is closed.,请打开门。,ready
-G032,P16,小学,P5,祈使句,___ run in the hall.,Don’t,,Running in the hall is dangerous.,不要在走廊里跑。,ready
+G032,P16,小学,P5,祈使句,___ run in the hall.,Don't,,Running in the hall is dangerous.,不要在走廊里跑。,ready
 G033,P17,小学,P5,频度副词,She ___ gets up early.,always,,She is never late.,她总是早起。,ready
 G034,P17,小学,P5,频度副词,He ___ watches TV after dinner.,often,,He likes TV.,他晚饭后经常看电视。,ready
 G035,P18,小学,P5,并列连词,I like tea ___ coffee.,and,,Both drinks are fine.,我喜欢茶和咖啡。,ready
@@ -75,8 +75,8 @@ G073,J19,初中,J9,目的状语从句,I study hard ___ pass the exam.,to,,I want
 G074,J19,初中,J9,目的状语从句,She left early ___ catch the bus.,to,,She wanted the bus.,她早走为了赶公交。,ready
 G075,J20,初中,J9,让步状语从句,"___ it was raining, we went out.",Although,,The rain did not stop us.,虽然下雨，我们还是出去了。,ready
 G076,J20,初中,J9,让步状语从句,He went out ___ the rain.,despite,,The rain was heavy.,尽管下雨，他还是出去了。,ready
-G077,J21,初中,J8,反意疑问句,"She is a teacher, ___ she?",isn’t,,She teaches at a school.,她是老师，不是吗？,ready
-G078,J21,初中,J8,反意疑问句,"You like tea, ___ you?",don’t,,You drink tea every day.,你喜欢茶，不是吗？,ready
+G077,J21,初中,J8,反意疑问句,"She is a teacher, ___ she?",isn't,,She teaches at a school.,她是老师，不是吗？,ready
+G078,J21,初中,J8,反意疑问句,"You like tea, ___ you?",don't,,You drink tea every day.,你喜欢茶，不是吗？,ready
 G079,J22,初中,J8,主谓一致,Each student ___ a book.,has,,Every student gets one.,每个学生都有一本书。,ready
 G080,J22,初中,J8,主谓一致,Neither of them ___ ready.,is,,Both are still preparing.,他们俩都没准备好。,ready
 G081,J23,初中,J8,冠词进阶,___ rich should help the poor.,The,,Some people have a lot of money.,富人应该帮助穷人。,ready
@@ -90,13 +90,13 @@ G088,J26,初中,J7,动词短语,I will ___ after the baby.,look,,The baby needs 
 G089,J27,初中,J7,感叹句,___ a beautiful day!,What,,The sun is shining.,多么美好的一天！,ready
 G090,J27,初中,J7,感叹句,___ beautiful the sky is!,How,,The sky is full of color.,天空多么美！,ready
 G091,J28,初中,J8,so / neither 倒装,"I like tea, and ___ does she.",so,,She likes tea too.,我喜欢茶，她也喜欢。,ready
-G092,J28,初中,J8,so / neither 倒装,"He can’t swim, and ___ can I.",neither,,I cannot swim either.,他不会游泳，我也不会。,ready
+G092,J28,初中,J8,so / neither 倒装,"He can't swim, and ___ can I.",neither,,I cannot swim either.,他不会游泳，我也不会。,ready
 G093,J29,初中,J8,used to,He ___ play football.,used to,,He played football when he was young.,他过去常踢足球。,ready
 G094,J29,初中,J8,used to,She ___ live here.,used to,,She lived here before.,她过去住在这里。,ready
 G095,H01,高中,S10,定语从句进阶,The house ___ we lived is old.,where,,We lived in that house.,我们住过的房子很旧。,ready
 G096,H01,高中,S10,定语从句进阶,The man ___ helped us was kind.,who,,The man helped us.,帮助我们的那个人很善良。,ready
 G097,H02,高中,S10,名词性从句,___ he said surprised us.,What,,His words surprised us.,他说的话让我们惊讶。,ready
-G098,H02,高中,S10,名词性从句,I don’t know ___ she will come.,whether,,Her visit is uncertain.,我不知道她是否会来。,ready
+G098,H02,高中,S10,名词性从句,I don't know ___ she will come.,whether,,Her visit is uncertain.,我不知道她是否会来。,ready
 G099,H03,高中,S11,状语从句进阶,"___ hard he tried, he failed.",However,,He tried hard but failed.,无论多努力，他还是失败了。,ready
 G100,H03,高中,S11,状语从句进阶,She left early ___ she could catch the train.,so that,,She wanted the train.,她早走以便赶火车。,ready
 G101,H04,高中,S10,非谓语：不定式,She asked me ___ help her.,to,,She needed help.,她请我帮她。,ready
@@ -123,5 +123,5 @@ G121,H14,高中,S12,代词进阶,I have two books; I prefer ___.,this one,,There
 G122,H14,高中,S12,代词进阶,The weather here is better than ___ in Beijing.,that,,Compare the two cities.,这里的天气比北京好。,ready
 G123,H17,高中,S12,形容词副词进阶,She is ___ than I thought.,taller,,She looks tall.,她比我想的高。,ready
 G124,H17,高中,S12,形容词副词进阶,He runs ___ than his brother.,faster,,His brother is slow.,他跑得比他哥哥快。,ready
-G125,H18,高中,S12,省略与替代,I don’t like this one; I prefer ___.,that,,There are two options.,我不喜欢这个；我更喜欢那个。,ready
+G125,H18,高中,S12,省略与替代,I don't like this one; I prefer ___.,that,,There are two options.,我不喜欢这个；我更喜欢那个。,ready
 G126,H18,高中,S12,省略与替代,"She can swim, and I can ___.",too,,I can also swim.,她会游泳，我也会。,ready
