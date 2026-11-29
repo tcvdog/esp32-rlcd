@@ -4934,25 +4934,42 @@ static void draw_cloze_overlay(const char *text, const char *mask, int page,
             if (cx < 14) cx = 14;
         }
         int yTop = y + shown * lineh;
+        auto hidden_at = [&](const char *q) -> bool {
+            if (!mask || g_word_reveal || q >= endp) return false;
+            int moff = (int)(q - text);
+            unsigned char mc = (unsigned char)mask[moff];
+            return mc == 0xE2 || mc == '_';
+        };
         for (const char *q = start; q < endp; ) {
-            int adv = 1; uint32_t cp = utf8_code(q, &adv);
-            bool hidden = false;
-            if (mask && !g_word_reveal) {
-                int moff = (int)(q - text);
-                unsigned char mc = (unsigned char)mask[moff];
-                hidden = (mc == 0xE2 || mc == '_');
-            }
-            int gw = cloze_advance(cp);
-            if (!hidden) {
+            if (!hidden_at(q)) {
+                int adv = 1; uint32_t cp = utf8_code(q, &adv);
+                int gw = cloze_advance(cp);
                 cloze_glyph_draw(cx, yTop, cp);
-            } else {
-                u8g2_SetDrawColor(ui::g(), 0);
-                u8g2_DrawBox(ui::g(), cx, yTop, gw, 20);
-                u8g2_SetDrawColor(ui::g(), 1);
-                u8g2_DrawCircle(ui::g(), cx + gw / 2, yTop + 10, 8, U8G2_DRAW_ALL);
+                cx += gw; q += adv;
+                continue;
             }
-            cx += gw;
-            q += adv;
+            // One continuous flat ellipse for a consecutive hidden phrase.
+            int runX = cx, runW = 0;
+            while (q < endp && hidden_at(q)) {
+                int adv = 1; uint32_t cp = utf8_code(q, &adv);
+                int gw = cloze_advance(cp);
+                runW += gw; cx += gw; q += adv;
+            }
+            int gh = g_cloze_large ? 24 : 20;
+            int cy = yTop + gh / 2;
+            int rx = runW / 2 + 2;
+            int ry = gh / 2 + 1;
+            u8g2_SetDrawColor(ui::g(), 0);
+            u8g2_DrawRBox(ui::g(), runX - 2, yTop - 1, runW + 4, gh + 2, 6);
+            u8g2_SetDrawColor(ui::g(), 1);
+            int px = 0, py = 0;
+            for (int deg = 0; deg <= 360; deg += 6) {
+                float rad = deg * 3.14159265f / 180.0f;
+                int ex = runX + runW / 2 + (int)(cosf(rad) * rx);
+                int ey = cy + (int)(sinf(rad) * ry);
+                if (deg) u8g2_DrawLine(ui::g(), px, py, ex, ey);
+                px = ex; py = ey;
+            }
         }
         ++shown;
     }
