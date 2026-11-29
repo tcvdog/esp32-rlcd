@@ -69,6 +69,7 @@ static I2cMasterBus g_i2c_static(14, 13, 0);
 #include "cloze_stats.h"
 #include "cloze_progress.h"
 #include "cloze_eventlog.h"
+#include "english_grammar.h"
 #include "cloze_content.h"
 #include "cloze_text.h"
 static const int POEM_COUNT = 198;
@@ -2361,7 +2362,7 @@ static esp_err_t ota_menu_get(httpd_req_t *req) {
             char lv[8] = {0};
             if (httpd_query_key_value(q, "level", lv, sizeof(lv)) == ESP_OK) {
                 int l = atoi(lv);
-                g_word_level = l < 0 ? 0 : (l > 4 ? 4 : l);
+                g_word_level = l < 0 ? 0 : (l > 5 ? 5 : l);
                 g_word_idx = 0;
                 char ix[8] = {0};
                 if (httpd_query_key_value(q, "idx", ix, sizeof(ix)) == ESP_OK) {
@@ -3198,7 +3199,13 @@ static void uiDrawFrame() {
         uiBottomKey(150, "K3", "OPEN");
         uiBottomKey(300, "K4", "BACK");
     } else if (g_mode == MODE_WORD) {
-        if (g_word_level == 4) {
+        if (g_word_level == 5) {
+            uiBottomKey(4, "JOY", "CARD");
+            uiBottomKey(80, "K1", "PREV");
+            uiBottomKey(152, "K2", "NEXT");
+            uiBottomKey(230, "K3", "ANSWER");
+            uiBottomKey(316, "K4", "BACK");
+        } else if (g_word_level == 4) {
             uiBottomKey(4, "JOY", "PAGE");
             uiBottomKey(82, "K1", "PREV");
             uiBottomKey(156, "K2", "NEXT");
@@ -4681,7 +4688,8 @@ static void handleSurvey() {
 
 static int word_level_count(int level) {
     if (level == 0 || level == 1) return 100;
-    if (level == 4) return POEM_COUNT + 1; // 出师表 + 10 首
+    if (level == 4) return POEM_COUNT + 1;
+    if (level == 5) return GRAMMAR_COUNT;
     return 10;
 }
 
@@ -4689,17 +4697,14 @@ static void drawWordMenu() {
     ui::setInk(ui::Ink::Black);
     ui::label16(10, 42, "闪卡记忆");
     ui::mono(110, 41, "FLASH // DECKS");
-    ui::mono(340, 41, "05");
+    ui::mono(340, 41, "06");
     u8g2_DrawHLine(g, 8, 48, 384);
+    ui::card(10, 58, 380, 50, g_word_cat_sel == 0);
+    ui::mono(20, 78, "01");
+    ui::label16(62, 84, "诗词古文");
+    ui::label12(62, 104, "198 篇 · 小初高古诗文");
+    ui::setInk(ui::Ink::Black);
 
-    // 01: poetry first, full-width.
-    {
-        ui::card(10, 58, 380, 62, g_word_cat_sel == 0);
-        ui::mono(20, 78, "01");
-        ui::label16(62, 84, "诗词古文");
-        ui::label12(62, 106, "198 篇 · 小初高古诗文 · 1 级起");
-        ui::setInk(ui::Ink::Black);
-    }
     const char *levels[4] = { "KET", "PET", "MATH", "PHYS" };
     const char *subs[4] = { "100 句 · 英语基础", "100 句 · 英语进阶",
                             "10 张 · 初中数学", "10 张 · 初中物理" };
@@ -4708,49 +4713,55 @@ static void drawWordMenu() {
         int col = i % 2;
         int row = i / 2;
         int x = col == 0 ? 10 : 204;
-        int y = row == 0 ? 128 : 186;
-        ui::card(x, y, 186, 52, g_word_cat_sel == sel);
+        int y = row == 0 ? 114 : 164;
+        ui::card(x, y, 186, 44, g_word_cat_sel == sel);
         char num[8]; snprintf(num, sizeof(num), "%02d", sel + 1);
-        ui::mono(x + 10, y + 18, num);
-        ui::label16(x + 48, y + 24, levels[i]);
-        ui::label12(x + 10, y + 44, subs[i]);
+        ui::mono(x + 10, y + 16, num);
+        ui::label16(x + 48, y + 21, levels[i]);
+        ui::label12(x + 10, y + 39, subs[i]);
         ui::setInk(ui::Ink::Black);
     }
+    ui::card(10, 214, 380, 38, g_word_cat_sel == 5);
+    ui::mono(20, 236, "06");
+    ui::label16(62, 240, "GRAMMAR");
+    ui::label12(162, 240, "英语语法 · 无选项镂空");
+    ui::setInk(ui::Ink::Black);
 }
 
 static void handleWordMenu() {
     int sel = g_word_cat_sel;
     if (sel < 0) sel = 0;
-    if (sel > 4) sel = 4;
-    int row = (sel == 0) ? 0 : ((sel - 1) / 2 + 1);
-    int col = (sel == 0) ? 0 : ((sel - 1) % 2);
+    if (sel > 5) sel = 5;
+    int row = (sel == 0) ? 0 : (sel == 5 ? 3 : ((sel - 1) / 2 + 1));
+    int col = (sel == 0 || sel == 5) ? 0 : ((sel - 1) % 2);
     if (in.up && !prevIn.up) {
-        if (row == 1) { row = 0; col = 0; }
+        if (row == 0) { row = 3; col = 0; }
+        else if (row == 1) { row = 0; col = 0; }
         else if (row == 2) { row = 1; col = 0; }
         else { row = 2; col = 0; }
     }
     if (in.down && !prevIn.down) {
         if (row == 0) { row = 1; col = 0; }
         else if (row == 1) row = 2;
+        else if (row == 2) row = 3;
         else row = 0;
     }
-    if (in.x < 0 && prevIn.x >= 0 && row > 0) col ^= 1;
-    if (in.x > 0 && prevIn.x <= 0 && row > 0) col ^= 1;
-    g_word_cat_sel = (row == 0) ? 0 : (1 + (row - 1) * 2 + col);
+    if (in.x < 0 && prevIn.x >= 0 && (row == 1 || row == 2)) col ^= 1;
+    if (in.x > 0 && prevIn.x <= 0 && (row == 1 || row == 2)) col ^= 1;
+    if (row == 0) g_word_cat_sel = 0;
+    else if (row == 3) g_word_cat_sel = 5;
+    else g_word_cat_sel = 1 + (row - 1) * 2 + col;
+
     if (in.k4 && !prevIn.k4) g_mode = MODE_MENU;
     if (in.k3 && !prevIn.k3) {
-        int deck = (g_word_cat_sel == 0) ? 4 : (g_word_cat_sel - 1);
+        int deck = (g_word_cat_sel == 0) ? 4 : (g_word_cat_sel == 5 ? 5 : g_word_cat_sel - 1);
         g_word_level = deck;
         g_word_idx = 0;
         g_cloze_level = 1;
         g_cloze_page = 0;
         g_word_reveal = false;
-        if (deck == 4) {
-            g_cloze_menu_sel = 0;
-            g_mode = MODE_CLOZE_MENU;
-        } else {
-            g_mode = MODE_WORD;
-        }
+        if (deck == 4) { g_cloze_menu_sel = 0; g_mode = MODE_CLOZE_MENU; }
+        else { g_mode = MODE_WORD; }
     }
     prevIn = in;
 }
@@ -5587,7 +5598,74 @@ static void handleClozeStats() {
     prevIn = in;
 }
 
+static void draw_english_blank(int x, int yBase, int w) {
+    int h = 18, cy = yBase - 8;
+    int rx = w / 2, ry = 9;
+    u8g2_SetDrawColor(ui::g(), 0);
+    u8g2_DrawRBox(ui::g(), x - 2, yBase - 18, w + 4, h + 4, 6);
+    u8g2_SetDrawColor(ui::g(), 1);
+    int px = 0, py = 0;
+    for (int deg = 0; deg <= 360; deg += 6) {
+        float rad = deg * 3.14159265f / 180.0f;
+        int ex = x + rx + (int)(cosf(rad) * (rx + 2));
+        int ey = cy + (int)(sinf(rad) * ry);
+        if (deg) u8g2_DrawLine(ui::g(), px, py, ex, ey);
+        px = ex; py = ey;
+    }
+}
+
+static void drawGrammarCard() {
+    if (g_word_idx < 0) g_word_idx = 0;
+    if (g_word_idx >= GRAMMAR_COUNT) g_word_idx = GRAMMAR_COUNT - 1;
+    const GrammarCard &c = GRAMMAR_CARDS[g_word_idx];
+    ui::setInk(ui::Ink::Black);
+    ui::label12(10, 54, "语法镂空");
+    ui::label12(112, 54, c.category);
+    char ib[32];
+    snprintf(ib, sizeof(ib), "GRAMMAR %d/%d", g_word_idx + 1, GRAMMAR_COUNT);
+    ui::mono(248, 54, ib);
+    u8g2_DrawHLine(g, 8, 62, 384);
+
+    u8g2_SetFont(g, u8g2_font_9x15_tf);
+    const char *p = c.sentence;
+    int x = 12, y = 98;
+    while (*p) {
+        while (*p == ' ') ++p;
+        if (!*p) break;
+        const char *ws = p;
+        while (*p && *p != ' ') ++p;
+        int len = (int)(p - ws);
+        char tok[80];
+        if (len >= (int)sizeof(tok)) len = sizeof(tok) - 1;
+        memcpy(tok, ws, len); tok[len] = 0;
+        int tw;
+        if (strcmp(tok, "___") == 0) {
+            tw = u8g2_GetStrWidth(g, c.answer) + 24;
+            if (tw < 56) tw = 56;
+            if (tw > 190) tw = 190;
+        } else {
+            tw = u8g2_GetStrWidth(g, tok);
+        }
+        if (x > 12 && x + tw > 390) { x = 12; y += 22; }
+        if (strcmp(tok, "___") == 0) draw_english_blank(x, y, tw);
+        else u8g2_DrawStr(g, x, y, tok);
+        x += tw + 6;
+    }
+
+    if (g_word_reveal) {
+        ui::label12(10, 226, "答案");
+        u8g2_SetFont(g, u8g2_font_10x20_tf);
+        u8g2_DrawStr(g, 10, 252, c.answer);
+    } else {
+        ui::label12(140, 244, "K3 显示答案");
+    }
+    char fb[32];
+    snprintf(fb, sizeof(fb), "GRAMMAR %d/%d", g_word_idx + 1, GRAMMAR_COUNT);
+    ui::mono(8, 266, fb);
+}
+
 static void drawWord() {
+    if (g_word_level == 5) { drawGrammarCard(); return; }
     if (g_word_level == 4) {
         if (g_cloze_group == 0) {
             drawChushi();
@@ -5739,6 +5817,14 @@ static void handleWordInput() {
             g_mode = (g_cloze_group == 0) ? MODE_CLOZE_MENU : MODE_CLOZE_LIST;
             g_word_reveal = false; g_cloze_page = 0;
         }
+        prevIn = in;
+        return;
+    }
+    if (g_word_level == 5) {
+        if (in.k3 && !prevIn.k3) g_word_reveal = !g_word_reveal;
+        if (in.k1 && !prevIn.k1) { g_word_idx = (g_word_idx + GRAMMAR_COUNT - 1) % GRAMMAR_COUNT; g_word_reveal = false; }
+        if (in.k2 && !prevIn.k2) { g_word_idx = (g_word_idx + 1) % GRAMMAR_COUNT; g_word_reveal = false; }
+        if (in.k4 && !prevIn.k4) { g_mode = MODE_WORD_MENU; g_word_reveal = false; }
         prevIn = in;
         return;
     }
