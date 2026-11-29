@@ -20,7 +20,7 @@
 | 14 | 代词 | Most students arrived on time, but three were late. | ___ of the students were late. | **Some** | 一些学生迟到了。 |
 | 15 | 代词 | The room is empty. | There is ___ in the room. | **nobody** | 房间里没有人。 |
 | 16 | 代词 | I have good news. | I have ___ to tell you. | **something** | 我有事要告诉你。 |
-| 17 | 代词 | The girl won the prize. She is my friend. | The girl ___ won the prize is my friend. | **who** | 获奖的女孩是我的朋友。 |
+| 17 | 代词 | My friend Lily won a prize last week. | The girl ___ won the prize is my friend. | **who** | 获奖的女孩是我的朋友。 |
 | 18 | 代词 | This book belongs to someone. | ___ book is this? | **Whose** | 这是谁的书？ |
 | 19 | 代词 | I need a pen. | Please give the pen to ___. | **me** | 请把笔给我。 |
 | 20 | 代词 | It is winter. | ___ is cold today. | **It** | 今天很冷。 |
@@ -31,31 +31,31 @@
 | 25 | 代词 | We were lost. The teacher showed us the way. | The teacher helped ___. | **us** | 老师帮助了我们。 |
 | 26 | 介词 | I wake up early. | I get up ___ 7 o'clock. | **at** | 我七点起床。 |
 | 27 | 介词 | We have English class at the start of the week. | We have English ___ Monday. | **on** | 我们星期一有英语课。 |
-| 28 | 介词 | My birthday is in May. | My birthday is ___ May. | **in** | 我的生日在五月。 |
+| 28 | 介词 | My birthday falls in the fifth month. | My birthday is ___ May. | **in** | 我的生日在五月。 |
 | 29 | 介词 | It is dark outside. | The stars come out ___ night. | **at** | 星星在夜里出来。 |
 | 30 | 介词 | I read English before school. | I read English ___ the morning. | **in** | 我早上读英语。 |
 | 31 | 介词 | We met at 9 a.m. on Sunday. | We met ___ Sunday morning. | **on** | 我们星期天早上见面。 |
 | 32 | 介词 | I take the bus. | I go to school ___ bus. | **by** | 我坐公交车上学。 |
 | 33 | 介词 | He walks to school. | He goes to school ___ foot. | **on** | 他步行上学。 |
 | 34 | 介词 | We arrived at 2 and left at 4. | We waited ___ two hours. | **for** | 我们等了两个小时。 |
-| 35 | 介词 | She moved here in 2020. | She has lived here ___ 2020. | **since** | 她自2020年起住在这里。 |
+| 35 | 介词 | Her first year in this city was 2020. | She has lived here ___ 2020. | **since** | 她自2020年起住在这里。 |
 | 36 | 介词 | We were on holiday last week. | We travelled ___ the holiday. | **during** | 假期期间我们旅行了。 |
 | 37 | 介词 | Two girls are sitting there. | The seat is ___ the two girls. | **between** | 座位在两个女孩之间。 |
 | 38 | 介词 | All the students like him. | He is popular ___ the students. | **among** | 他在学生中很受欢迎。 |
 | 39 | 介词 | The bridge is over the river. | We walked ___ the bridge. | **across** | 我们走过桥。 |
 | 40 | 介词 | The tunnel is dark. | The train went ___ the tunnel. | **through** | 火车穿过隧道。 |
 | 41 | 介词 | The house is below the bird. | A bird flew ___ the house. | **over** | 一只鸟飞过房子。 |
-| 42 | 介词 | The cat is not on the table. | The cat is ___ the table. | **under** | 猫在桌子下面。 |
+| 42 | 介词 | The cat is hiding beneath the table. | The cat is ___ the table. | **under** | 猫在桌子下面。 |
 | 43 | 介词 | The car is at the back of the house. | The car is ___ the house. | **behind** | 车在房子后面。 |
 | 44 | 介词 | The school is behind us. | We parked ___ the school. | **in front of** | 我们把车停在学校前面。 |
-| 45 | 介词 | The bank is beside the post office. | The bank is ___ the post office. | **next to** | 银行在邮局旁边。 |
+| 45 | 介词 | The bank and the post office share a wall. | The bank is ___ the post office. | **next to** | 银行在邮局旁边。 |
 | 46 | 介词 | She always gets good grades in math. | She is good ___ math. | **at** | 她擅长数学。 |
 | 47 | 介词 | He reads science books. | I am interested ___ science. | **in** | 我对科学感兴趣。 |
-| 48 | 介词 | The child runs away from dogs. | The child is afraid ___ dogs. | **of** | 孩子怕狗。 |
+| 48 | 介词 | The child starts crying when a dog comes near. | The child is afraid ___ dogs. | **of** | 孩子怕狗。 |
 | 49 | 介词 | The box has many books. | The box is full ___ books. | **of** | 盒子装满了书。 |
 | 50 | 介词 | My answer is not the same as yours. | My answer is different ___ yours. | **from** | 我的答案和你的不同。 |
 | 51 | 冠词 | My mother works in a hospital. | She is ___ doctor. | **a** | 她是一名医生。 |
-| 52 | 冠词 | I ate one apple. | I ate ___ apple. | **an** | 我吃了一个苹果。 |
+| 52 | 冠词 | There was one apple on the plate, and now it is gone. | I ate ___ apple. | **an** | 我吃了一个苹果。 |
 | 53 | 冠词 | It is a sunny day. | ___ sun rises in the east. | **The** | 太阳从东方升起。 |
 | 54 | 冠词 | She takes piano lessons. | She can play ___ piano. | **the** | 她会弹钢琴。 |
 | 55 | 冠词 | We are students. | We go to ___ school every day. | **—** | 我们每天去上学。 |
@@ -65,7 +65,7 @@
 | 59 | 冠词 | School starts today. | This is ___ first day of school. | **the** | 这是开学第一天。 |
 | 60 | 冠词 | Most seats are taken. | Only ___ few seats are left. | **a** | 只剩几个座位。 |
 | 61 | 冠词 | The glass is almost empty. | There is only ___ little water. | **a** | 只有一点水。 |
-| 62 | 冠词 | We are in the same class. | We are in ___ same class. | **the** | 我们在同一个班。 |
+| 62 | 冠词 | We sit together in one classroom every day. | We are in ___ same class. | **the** | 我们在同一个班。 |
 | 63 | 冠词 | She gets the highest grades. | She is ___ best student in class. | **the** | 她是班上最好的学生。 |
 | 64 | 冠词 | We arrived at 2 and left at 3. | We waited for ___ hour. | **an** | 我们等了一小时。 |
 | 65 | 冠词 | It is a school for adults. | It is ___ university. | **a** | 它是一所大学。 |
@@ -73,7 +73,7 @@
 | 67 | 冠词 | It is a country in North America. | ___ United States is a large country. | **The** | 美国是一个大国。 |
 | 68 | 冠词 | I am tired. | I go to ___ bed at ten. | **—** | 我十点睡觉。 |
 | 69 | 冠词 | We used a car. | We went there by ___ car. | **—** | 我们坐车去那里。 |
-| 70 | 冠词 | They play after school. | They play ___ football after school. | **—** | 他们放学后踢足球。 |
+| 70 | 冠词 | Their favorite sport is football. | They play ___ football after school. | **—** | 他们放学后踢足球。 |
 | 71 | 冠词 | It is nighttime. | ___ moon looks bright tonight. | **The** | 今晚月亮很亮。 |
 | 72 | 冠词 | The book helps me learn. | This is ___ useful book. | **a** | 这是一本有用的书。 |
 | 73 | 冠词 | The story is strange. | That is ___ unusual story. | **an** | 那是一个不寻常的故事。 |
@@ -81,9 +81,9 @@
 | 75 | 冠词 | France is in Europe. | France is ___ European country. | **a** | 法国是一个欧洲国家。 |
 | 76 | 助动词 | My mother teaches at a school. | She ___ a teacher. | **is** | 她是一名老师。 |
 | 77 | 助动词 | The boys are on the field now. | They ___ playing football. | **are** | 他们正在踢足球。 |
-| 78 | 助动词 | He stayed home yesterday. | He ___ at home yesterday. | **was** | 他昨天在家。 |
-| 79 | 助动词 | We arrived late yesterday. | We ___ late yesterday. | **were** | 我们昨天迟到了。 |
-| 80 | 助动词 | I want to know if you like tea. | ___ you like tea? | **Do** | 你喜欢茶吗？ |
+| 78 | 助动词 | He did not go out yesterday. | He ___ at home yesterday. | **was** | 他昨天在家。 |
+| 79 | 助动词 | Our train came in after midnight. | We ___ late yesterday. | **were** | 我们昨天迟到了。 |
+| 80 | 助动词 | Tell me: tea or coffee? | ___ you like tea? | **Do** | 你喜欢茶吗？ |
 | 81 | 助动词 | I want to know if she lives here. | ___ she live here? | **Does** | 她住在这里吗？ |
 | 82 | 助动词 | I want to know if he called yesterday. | ___ he call you yesterday? | **Did** | 他昨天给你打电话了吗？ |
 | 83 | 助动词 | My homework is finished now. | I ___ finished my homework. | **have** | 我已经完成作业了。 |
@@ -95,7 +95,7 @@
 | 89 | 助动词 | The sky is cloudy. | It ___ rain later. | **may** | 可能会下雨。 |
 | 90 | 助动词 | We have plans for tomorrow. | We ___ visit tomorrow. | **will** | 我们明天会去拜访。 |
 | 91 | 助动词 | I am thirsty. | I ___ like some tea. | **would** | 我想要一些茶。 |
-| 92 | 助动词 | I am ready now. | I ___ ready now. | **am** | 我现在准备好了。 |
+| 92 | 助动词 | I have finished getting dressed. | I ___ ready now. | **am** | 我现在准备好了。 |
 | 93 | 助动词 | She is not at home. | She ___ at home now. | **isn't** | 她现在不在家。 |
 | 94 | 助动词 | I have no idea. | I ___ know the answer. | **don't** | 我不知道答案。 |
 | 95 | 助动词 | Coffee is not his favorite. | He ___ like coffee. | **doesn't** | 他不喜欢咖啡。 |
