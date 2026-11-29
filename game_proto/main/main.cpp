@@ -5640,25 +5640,28 @@ static void drawGrammarCard() {
         memcpy(tok, ws, len); tok[len] = 0;
         int tw;
         if (strcmp(tok, "___") == 0) {
-            tw = u8g2_GetStrWidth(g, c.answer) + 24;
-            if (tw < 56) tw = 56;
+            tw = u8g2_GetStrWidth(g, c.answer) + 12;
+            if (tw < 36) tw = 36;
             if (tw > 190) tw = 190;
         } else {
             tw = u8g2_GetStrWidth(g, tok);
         }
         if (x > 12 && x + tw > 390) { x = 12; y += 22; }
-        if (strcmp(tok, "___") == 0) draw_english_blank(x, y, tw);
-        else u8g2_DrawStr(g, x, y, tok);
+        if (strcmp(tok, "___") == 0) {
+            if (g_word_reveal) {
+                u8g2_SetFont(g, u8g2_font_9x15_tf);
+                int aw = u8g2_GetStrWidth(g, c.answer);
+                u8g2_DrawStr(g, x + (tw - aw) / 2, y, c.answer);
+            } else {
+                draw_english_blank(x, y, tw);
+            }
+        } else {
+            u8g2_DrawStr(g, x, y, tok);
+        }
         x += tw + 6;
     }
 
-    if (g_word_reveal) {
-        ui::label12(10, 226, "答案");
-        u8g2_SetFont(g, u8g2_font_10x20_tf);
-        u8g2_DrawStr(g, 10, 252, c.answer);
-    } else {
-        ui::label12(140, 244, "K3 显示答案");
-    }
+    if (!g_word_reveal) ui::label12(140, 244, "K3 显示答案");
     char fb[32];
     snprintf(fb, sizeof(fb), "GRAMMAR %d/%d", g_word_idx + 1, GRAMMAR_COUNT);
     ui::mono(8, 266, fb);
