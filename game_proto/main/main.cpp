@@ -5877,10 +5877,7 @@ static void drawGrammarCard() {
         x += totalW + 6;
     }
 
-    ui::label12(10, 210, "中文对照");
-    u8g2_SetFont(g, u8g2_font_wqy12_t_gb2312);
-    draw_wrapped_utf8(c.zh, 10, 226, 380, 16, 2);
-    if (!g_word_reveal) ui::label12(140, 252, "K3 显示答案");
+    if (!g_word_reveal) ui::label12(140, 236, "K3 显示答案");
     char fb[32];
     snprintf(fb, sizeof(fb), "GRAMMAR %d/%d", g_word_idx + 1, GRAMMAR_COUNT);
     ui::mono(8, 266, fb);
