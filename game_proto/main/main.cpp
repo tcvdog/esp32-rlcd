@@ -5637,10 +5637,10 @@ static void handleClozeStats() {
 }
 
 static void draw_english_blank(int x, int yBase, int w) {
-    int h = 22, cy = yBase - 10;
-    int rx = w / 2, ry = 10;
+    int h = 26, cy = yBase - 13;
+    int rx = w / 2, ry = 13;
     u8g2_SetDrawColor(ui::g(), 0);
-    u8g2_DrawRBox(ui::g(), x - 2, yBase - 22, w + 4, h + 4, 6);
+    u8g2_DrawRBox(ui::g(), x - 2, yBase - 26, w + 4, h + 4, 7);
     u8g2_SetDrawColor(ui::g(), 1);
     int px = 0, py = 0;
     for (int deg = 0; deg <= 360; deg += 6) {
@@ -5653,9 +5653,9 @@ static void draw_english_blank(int x, int yBase, int w) {
 }
 
 static int grammar_blank_width(const char *answer) {
-    int w = u8g2_GetStrWidth(g, answer) + 12;
-    if (w < 40) w = 40;
-    if (w > 190) w = 190;
+    int w = u8g2_GetStrWidth(g, answer) + 14;
+    if (w < 48) w = 48;
+    if (w > 220) w = 220;
     return w;
 }
 
@@ -5693,12 +5693,12 @@ static void drawGrammarCard() {
     ui::mono(248, 54, ib);
     u8g2_DrawHLine(g, 8, 62, 384);
 
-    u8g2_SetFont(g, u8g2_font_9x15_tf);
-    ui::label12(10, 78, "语境");
-    draw_wrapped_english(c.context, 10, 94, 380, 16, 2);
     u8g2_SetFont(g, u8g2_font_10x20_tf);
-    int lineH = 28;
-    int y = 138;
+    ui::label12(10, 76, "语境");
+    draw_wrapped_english(c.context, 10, 94, 380, 19, 2);
+    u8g2_SetFont(g, u8g2_font_helvB24_tf);
+    int lineH = 32;
+    int y = 134;
     int x = 12;
     const char *p = c.sentence;
     while (*p) {
@@ -5730,10 +5730,10 @@ static void drawGrammarCard() {
         x += totalW + 6;
     }
 
-    ui::label12(10, 206, "中文对照");
+    ui::label12(10, 210, "中文对照");
     u8g2_SetFont(g, u8g2_font_wqy12_t_gb2312);
-    draw_wrapped_utf8(c.zh, 10, 222, 380, 16, 2);
-    if (!g_word_reveal) ui::label12(140, 248, "K3 显示答案");
+    draw_wrapped_utf8(c.zh, 10, 226, 380, 16, 2);
+    if (!g_word_reveal) ui::label12(140, 252, "K3 显示答案");
     char fb[32];
     snprintf(fb, sizeof(fb), "GRAMMAR %d/%d", g_word_idx + 1, GRAMMAR_COUNT);
     ui::mono(8, 266, fb);
