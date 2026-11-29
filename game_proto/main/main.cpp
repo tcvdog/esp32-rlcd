@@ -3162,9 +3162,9 @@ static void uiDrawFrame() {
     } else if (g_mode == MODE_PHYSICS) {
         uiBottomKey(4, "JOY", "ADJ");
         uiBottomKey(88, "K3", "PLAY");
-        uiBottomKey(166, "K4", "RESET");
+        uiBottomKey(166, "K4", "BACK");
         uiBottomKey(242, "C/D", "PAGE");
-        uiBottomKey(324, "SW", "BACK");
+        uiBottomKey(324, "SW", "RESET");
     } else if (g_mode == MODE_INFO) {
         uiBottomKey(4, "JOY", "PAGE");
         uiBottomKey(150, "K4", "BACK");
@@ -3172,28 +3172,36 @@ static void uiDrawFrame() {
     } else if (g_mode == MODE_SETTINGS_CTRL) {
         uiBottomKey(4, "JOY", "ADJ");
         uiBottomKey(100, "K3", "TEST");
-        uiBottomKey(196, "K4", "RESET");
-        uiBottomKey(310, "SW", "BACK");
+        uiBottomKey(196, "K4", "BACK");
+        uiBottomKey(310, "SW", "RESET");
     } else if (g_mode == MODE_WIFI) {
         uiBottomKey(4, "JOY", "SELECT");
         uiBottomKey(108, "K3", "CONNECT");
-        uiBottomKey(220, "K4", "SCAN");
-        uiBottomKey(318, "SW", "BACK");
+        uiBottomKey(220, "K4", "BACK");
+        uiBottomKey(318, "SW", "SCAN");
     } else if (g_mode == MODE_HELP || g_mode == MODE_NOTES || g_mode == MODE_FEEDBACK) {
         uiBottomKey(4, "JOY", "SCROLL");
-        uiBottomKey(160, "SW", "BACK");
+        uiBottomKey(300, "K4", "BACK");
     } else if (g_mode == MODE_SURVEY_MENU) {
         uiBottomKey(4, "JOY", "SELECT");
         uiBottomKey(150, "K3", "START");
-        uiBottomKey(300, "SW", "BACK");
+        uiBottomKey(300, "K4", "BACK");
     } else if (g_mode == MODE_SURVEY) {
         uiBottomKey(4, "JOY", "SELECT");
         uiBottomKey(150, "K3", "NEXT");
-        uiBottomKey(300, "SW", "BACK");
+        uiBottomKey(300, "K4", "BACK");
     } else if (g_mode == MODE_SURVEY_REPORT) {
         uiBottomKey(4, "JOY", "SCROLL");
         uiBottomKey(150, "K3", "MENU");
-        uiBottomKey(300, "SW", "BACK");
+        uiBottomKey(300, "K4", "BACK");
+    } else if (g_mode == MODE_FILES) {
+        uiBottomKey(4, "JOY", "SELECT");
+        uiBottomKey(150, "K3", "OPEN");
+        uiBottomKey(300, "K4", "BACK");
+    } else if (g_mode == MODE_SETTINGS) {
+        uiBottomKey(4, "JOY", "SELECT");
+        uiBottomKey(150, "K3", "OPEN");
+        uiBottomKey(300, "K4", "BACK");
     } else if (g_mode == MODE_CLOZE_MENU || g_mode == MODE_CLOZE_LIST) {
         uiBottomKey(6, "JOY", "SELECT");
         uiBottomKey(150, "K3", "OPEN");
@@ -3858,6 +3866,7 @@ static void drawFiles() {
 }
 
 static void handleFilesInput() {
+    if (in.k4 && !prevIn.k4) { goBack(); prevIn = in; return; }
     if (g_file_view == 0) {
         if (in.up && !prevIn.up && g_file_count) g_file_sel = (g_file_sel + g_file_count - 1) % g_file_count;
         if (in.down && !prevIn.down && g_file_count) g_file_sel = (g_file_sel + 1) % g_file_count;
@@ -4724,7 +4733,8 @@ static void drawSurveyReport() {
 }
 
 static void handleSurveyReport() {
-    if (in.k3 && !prevIn.k3) g_mode = MODE_MENU;
+    if (in.k3 && !prevIn.k3) g_mode = MODE_SURVEY_MENU;
+    if (in.k4 && !prevIn.k4) g_mode = MODE_SURVEY_MENU;
     prevIn = in;
 }
 
@@ -4746,7 +4756,7 @@ static void drawSurveyMenu() {
 
 static void handleSurveyMenu() {
     if (in.k3 && !prevIn.k3) survey_start();
-    if (in.k4 && !prevIn.k4) g_mode = MODE_MENU;
+    if (in.k4 && !prevIn.k4) g_mode = MODE_TOOLS_MENU;
     prevIn = in;
 }
 
@@ -4793,6 +4803,7 @@ static void handleSurvey() {
         if (g_survey_q < 4) ++g_survey_q;
         else { survey_save(); survey_build_report(); g_mode = MODE_SURVEY_REPORT; }
     }
+    if (in.k4 && !prevIn.k4) g_mode = MODE_SURVEY_MENU;
     prevIn = in;
 }
 
@@ -6112,7 +6123,8 @@ static void handleSettingsCtrl() {
         if (in.x > 0 && prevIn.x <= 0) { g_contrast = (g_contrast <= 247) ? g_contrast + 8 : 255; changed = true; }
     }
     if (in.k3 && !prevIn.k3) playSfx(1);
-    if (in.k4 && !prevIn.k4) { g_volume = 100; g_contrast = 128; changed = true; }
+    if (in.sw && !prevIn.sw) { g_volume = 100; g_contrast = 128; changed = true; }
+    if (in.k4 && !prevIn.k4) { g_mode = MODE_SETTINGS; }
     if (changed) {
         settings_apply();
         settings_save();
@@ -6233,7 +6245,8 @@ static void handleWifiInput() {
         } else {
             if (in.up && !prevIn.up) g_wifi_sel = (g_wifi_sel + g_wifi_count - 1) % g_wifi_count;
             if (in.down && !prevIn.down) g_wifi_sel = (g_wifi_sel + 1) % g_wifi_count;
-            if (in.k4 && !prevIn.k4) wifi_scan_now();
+            if (in.sw && !prevIn.sw) wifi_scan_now();
+            if (in.k4 && !prevIn.k4) { g_mode = MODE_SETTINGS; prevIn = in; return; }
             if (in.k3 && !prevIn.k3) {
                 strncpy(g_wifi_ssid, (const char *)g_wifi_aps[g_wifi_sel].ssid, sizeof(g_wifi_ssid) - 1);
                 g_wifi_ssid[sizeof(g_wifi_ssid) - 1] = 0;
@@ -9379,17 +9392,12 @@ static void handlePhysicsMenuInput() {
 
 static void goBack() {
     if (g_mode == MODE_MENU) return;
-    if (g_mode == MODE_PHYSICS) {
-        if (g_phys_view != 0) g_phys_view = 0;
-        else if (g_phys_cat != 0) { g_phys_cat = 0; g_phys_sel = 0; g_phys_off = 0; }
-        else g_mode = MODE_PHYSICS_MENU;
-        return;
-    }
+    if (g_mode == MODE_PHYSICS) { g_mode = MODE_PHYSICS_MENU; return; }
     if (g_mode == MODE_WIFI) { g_mode = MODE_SETTINGS; return; }
     if (g_mode == MODE_GAME) { g_mode = MODE_MENU; return; }
     if (g_mode == MODE_SURVEY_REPORT) { g_mode = MODE_SURVEY_MENU; return; }
     if (g_mode == MODE_SURVEY) { g_mode = MODE_SURVEY_MENU; return; }
-    if (g_mode == MODE_SURVEY_MENU) { g_mode = MODE_MENU; return; }
+    if (g_mode == MODE_SURVEY_MENU) { g_mode = MODE_TOOLS_MENU; return; }
     if (g_mode == MODE_CLOZE_STATS) { g_mode = MODE_MENU; return; }
     if (g_mode == MODE_CLOZE_LIST) { g_mode = MODE_CLOZE_MENU; return; }
     if (g_mode == MODE_CLOZE_MENU) { g_mode = MODE_MENU; return; }
@@ -9418,7 +9426,7 @@ static void goBack() {
         g_mode = MODE_SETTINGS; return;
     }
     if (g_mode == MODE_VIDEO) { video_close(); g_mode = MODE_FILES; g_file_view = 0; return; }
-    if (g_mode == MODE_MUSIC) { music_stop(); g_mode = MODE_MENU; return; }
+    if (g_mode == MODE_MUSIC) { music_stop(); g_mode = MODE_TOOLS_MENU; return; }
     if (g_mode == MODE_IMAGE) {
         if (g_img_gray) { heap_caps_free(g_img_gray); g_img_gray = nullptr; }
         g_mode = MODE_FILES;
@@ -9429,7 +9437,7 @@ static void goBack() {
         wav_stop_playback();
         if (g_mp3_playing) g_mp3_stop = true;
         if (g_file_view != 0) { g_file_view = 0; files_free_text(); g_file_is_txt = g_file_is_wav = false; }
-        else { files_free_text(); g_mode = MODE_MENU; }
+        else { files_free_text(); g_mode = MODE_TOOLS_MENU; }
         return;
     }
     g_mode = MODE_MENU;
@@ -9498,6 +9506,11 @@ static void gameTask(void *arg) {
             goBack();
             prevIn = in;
             continue;
+        }
+        if (in.k4 && !prevIn.k4 &&
+            (g_mode == MODE_HELP || g_mode == MODE_NOTES || g_mode == MODE_FEEDBACK)) {
+            goBack();
+            prevIn = in;
         }
         buzzer_update();
 
@@ -9639,7 +9652,14 @@ static void gameTask(void *arg) {
                 presentFrame();
             }
         } else if (g_mode == MODE_PHYSICS) {
-            if (updateBackChord(realDt)) {
+            if (in.k4 && !prevIn.k4) {
+                goBack();
+                prevIn = in;
+                u8g2_ClearBuffer(g);
+                u8g2_SetDrawColor(g, 1);
+                drawPhysicsSubjectMenu();
+                presentFrame();
+            } else if (updateBackChord(realDt)) {
                 if (g_phys_view != 0) {
                     g_phys_view = 0;
                 } else if (g_phys_cat != 0) {
